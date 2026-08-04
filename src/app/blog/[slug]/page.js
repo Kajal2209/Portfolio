@@ -42,7 +42,9 @@ export default function PostPage({ params }) {
           <h1 className="article__title">{post.title}</h1>
         </Reveal>
 
-        <Reveal delay={0.1} className="prose">
+        {/* amount={0} — see case-studies/[slug]: tall articles never reach a
+            percentage-of-self visibility threshold. */}
+        <Reveal delay={0.1} amount={0} className="prose">
           <ReactMarkdown remarkPlugins={[remarkGfm]}>{post.content}</ReactMarkdown>
         </Reveal>
 

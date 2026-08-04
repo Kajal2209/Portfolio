@@ -19,7 +19,7 @@ export default function About() {
             </Reveal>
             <Reveal delay={0.12}>
               <h3>What I build</h3>
-              <p>LLM applications, generative-AI workflows, model evaluation &amp; guardrails, and human-in-the-loop UX — the product layer on top of modern AI.</p>
+              <p>Agentic workflows, tool integration over MCP, subagent orchestration, retrieval and context design, model evaluation &amp; guardrails — the product layer that decides what the model owns and where the human stays in the loop.</p>
             </Reveal>
           </div>
         </div>

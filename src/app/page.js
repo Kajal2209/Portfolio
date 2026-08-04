@@ -4,7 +4,9 @@ import About from "@/components/About";
 import Impact from "@/components/Impact";
 import Experience from "@/components/Experience";
 import Projects from "@/components/Projects";
+import CaseStudies from "@/components/CaseStudies";
 import Toolkit from "@/components/Toolkit";
+import Credentials from "@/components/Credentials";
 import Writing from "@/components/Writing";
 import Contact from "@/components/Contact";
 
@@ -19,7 +21,9 @@ export default function Home() {
       <Impact />
       <Experience />
       <Projects />
+      <CaseStudies />
       <Toolkit />
+      <Credentials />
       <Writing />
       <Contact />
     </main>

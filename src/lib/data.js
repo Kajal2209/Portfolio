@@ -3,12 +3,16 @@
 export const profile = {
   name: "Kajal Paliwal",
   role: "Product Manager",
-  tagline: "AI Product · B2B SaaS",
-  location: "Jaipur, India",
+  tagline: "Applied AI Product · B2B SaaS",
+  location: "Bangalore, India",
   email: "paliwalkajal2209@gmail.com",
   phone: "+91 63770 91043",
   phoneHref: "+916377091043",
   linkedin: "https://linkedin.com/in/kajal-Paliwal",
+  // Lives at public/Kajal Paliwal AI PM resume.pdf — spaces are URL-encoded here.
+  // resumeFile is the name the browser saves it as.
+  resumeUrl: "/Kajal%20Paliwal%20AI%20PM%20resume.pdf",
+  resumeFile: "Kajal-Paliwal-Product-Manager-Resume.pdf",
 };
 
 export const heroStats = [
@@ -99,21 +103,83 @@ export const projects = [
 
 export const skills = [
   { title: "Product", body: "Strategy · Roadmapping · Discovery · Lifecycle Ownership · PRDs & Specs · Backlog · Sprint & Release Planning · OKRs & KPIs · GTM" },
-  { title: "AI Product", body: "AI PM · LLM Applications · Generative AI · Prompt Engineering · AI Workflow Design · Model Evaluation & Guardrails · Human-in-the-Loop UX" },
+  { title: "AI Product", body: "LLM Applications · Agentic Workflows · Tool Use & MCP · Subagent Orchestration · Retrieval & Context Design · Prompt Engineering · Model Evaluation & Guardrails · Human-in-the-Loop UX" },
   { title: "Discovery & Research", body: "User Research · Customer Interviews · Usability Testing · JTBD · Market & Competitive Analysis · Persona Development" },
   { title: "Analytics & Experimentation", body: "Mixpanel · Amplitude · Google Analytics · Microsoft Clarity · Hotjar · A/B Testing · Funnel & Cohort Analysis · SQL" },
   { title: "Delivery & Prioritization", body: "Agile / Scrum · Backlog Refinement · Release Management · RICE · MoSCoW · Kano" },
-  { title: "Foundation", body: "B.Tech, Computer Science (AI Specialization) · CGPA 9.4 / 10.0 · Engineering-fluent product decisions" },
+  { title: "Foundation", body: "B.Tech, Computer Science (AI Specialization) · CGPA 9.4 / 10.0 · Hands-on with the Claude API, Claude Code & MCP — I prototype to pressure-test feasibility before I spec it" },
 ];
 
 export const tools = ["Jira", "Confluence", "Notion", "Linear", "Figma", "Miro", "Mixpanel", "Amplitude", "Hotjar", "SQL"];
 
-export const certs = [
-  "Product-Led Growth (PLG)",
-  "PM Fundamentals — LinkedIn",
-  "Agile with Atlassian Jira — Coursera",
-  "Azure AI-900",
-  "Azure DP-900",
-  "AWS User Group Jaipur — Core Member",
-  "AWS Campus Days — Lead Organizer",
-];
+// Anthropic Academy record — transcribed from the Skilljar profile (Jun–Jul 2026).
+// 22 courses completed, 21 with an issued certificate. These are course-completion
+// certificates, not proctored certifications — the UI copy says so.
+export const credentials = {
+  headline: {
+    issuer: "Anthropic Academy",
+    courses: 22,
+    certificates: 21,
+    tracks: 4,
+    period: "Jun — Jul 2026",
+  },
+  learningPath: {
+    title: "AI Fluency for pK-12 Educators",
+    detail: "Learning path completed — 2 of 2 courses, Jul 2026",
+  },
+  tracks: [
+    {
+      title: "AI Fluency",
+      blurb: "Anthropic's framework for working with AI deliberately — delegation, description, discernment, and diligence — applied across audiences.",
+      items: [
+        { name: "AI Fluency: Framework & Foundations", note: "10 / 10" },
+        { name: "AI Capabilities and Limitations" },
+        { name: "AI Fluency for Builders" },
+        { name: "AI Fluency for educators" },
+        { name: "AI Fluency for students" },
+        { name: "AI Fluency for pK-12 Educators" },
+        { name: "AI Fluency for Small Businesses" },
+        { name: "AI Fluency for nonprofits" },
+        { name: "Teaching AI Fluency" },
+        { name: "AI Fluency for pK-12 Train the Trainer", note: "Completed" },
+      ],
+    },
+    {
+      title: "Claude Platform & Development",
+      blurb: "The developer surface of the platform — API, tooling, and the agentic coding workflow — enough to prototype and pressure-test feasibility myself.",
+      items: [
+        { name: "Claude 101" },
+        { name: "Claude Platform 101" },
+        { name: "Building with the Claude API" },
+        { name: "Claude Code 101" },
+        { name: "Claude Code in Action" },
+        { name: "Introduction to Claude Cowork" },
+      ],
+    },
+    {
+      title: "Agents, MCP & Deployment",
+      blurb: "How agentic systems actually get built and shipped — tool integration via MCP, subagent orchestration, and enterprise cloud deployment.",
+      items: [
+        { name: "Introduction to Model Context Protocol" },
+        { name: "Model Context Protocol: Advanced Topics" },
+        { name: "Introduction to agent skills" },
+        { name: "Introduction to subagents" },
+        { name: "Claude with Amazon Bedrock" },
+        { name: "Claude on Google Cloud" },
+      ],
+    },
+  ],
+  other: {
+    title: "Cloud, Product & Community",
+    blurb: "Earlier credentials and the community work alongside them.",
+    items: [
+      { name: "Azure AI-900" },
+      { name: "Azure DP-900" },
+      { name: "Product-Led Growth (PLG)" },
+      { name: "PM Fundamentals — LinkedIn" },
+      { name: "Agile with Atlassian Jira — Coursera" },
+      { name: "AWS User Group Jaipur — Core Member" },
+      { name: "AWS Campus Days — Lead Organizer" },
+    ],
+  },
+};

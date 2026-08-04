@@ -2,11 +2,13 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { profile } from "@/lib/data";
 
 const LINKS = [
   { href: "/#work", label: "Work" },
   { href: "/#projects", label: "Projects" },
-  { href: "/#writing", label: "Writing" },
+  { href: "/case-studies", label: "Case Studies" },
+  { href: "/#credentials", label: "Credentials" },
   { href: "/blog", label: "Blog" },
 ];
 
@@ -29,6 +31,9 @@ export default function Nav() {
             {l.label}
           </Link>
         ))}
+        <a href={profile.resumeUrl} download={profile.resumeFile} className="nav__cta nav__cta--ghost hide-sm" data-cursor="Download">
+          Resume ↓
+        </a>
         <Link href="/#contact" className="nav__cta" data-cursor="Say hi">Contact</Link>
       </nav>
     </header>

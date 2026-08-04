@@ -19,7 +19,7 @@ export default function Hero() {
         .from(".hero__title .word", { yPercent: 115, duration: 1.1, stagger: 0.09 }, 0.1)
         .from(".hero__eyebrow", { y: 20, opacity: 0, duration: 0.7 }, "-=0.7")
         .from(".hero__lede", { y: 24, opacity: 0, duration: 0.8 }, "-=0.5")
-        .from(".hero__meta", { y: 24, opacity: 0, duration: 0.8 }, "-=0.55")
+        .from(".hero__meta, .hero__creds", { y: 24, opacity: 0, duration: 0.8, stagger: 0.08 }, "-=0.55")
         .from(".hero__stat", { y: 20, opacity: 0, duration: 0.7, stagger: 0.08 }, "-=0.5")
         .from(".hero__tag, .hero__badge", { opacity: 0, y: 12, duration: 0.7, stagger: 0.1 }, "-=0.5")
         .from(".hero__scroll", { opacity: 0, duration: 0.8 }, "-=0.4");
@@ -77,7 +77,7 @@ export default function Hero() {
       <div className="hero__inner">
         <div className="hero__text">
           <p className="hero__eyebrow">
-            <span>Product Manager</span> · <span>AI Product</span> · <span>B2B SaaS</span>
+            <span>Product Manager</span> · <span>Applied AI</span> · <span>B2B SaaS</span>
           </p>
 
           <h1 className="hero__title">
@@ -86,9 +86,10 @@ export default function Hero() {
           </h1>
 
           <p className="hero__lede">
-            I turn ambiguous business goals into shipped AI products — from
-            discovery and PRDs to launch and iteration — pairing an{" "}
-            <em>engineering foundation</em> with a bias for measurable outcomes.
+            I ship LLM and agentic products into B2B SaaS — scoping what the model
+            should own, where the human stays in the loop, and how we know it
+            worked. An <em>engineering foundation</em>, and a bias for measurable
+            outcomes.
           </p>
 
           <div className="hero__meta">
@@ -96,8 +97,16 @@ export default function Hero() {
               <span>View selected work</span>
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
             </a>
-            <span className="hero__loc"><span className="dot pulse" /> {profile.location} · Open to opportunities</span>
+            <a className="hero__pill hero__pill--ghost magnetic" href={profile.resumeUrl} download={profile.resumeFile} data-cursor="Download">
+              <span>Resume</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 4v12M6 12l6 6 6-6M4 20h16" /></svg>
+            </a>
           </div>
+
+          <p className="hero__creds">
+            <span className="dot pulse" /> {profile.location} · Open to opportunities
+            <b>22 Anthropic Academy certificates · 2026</b>
+          </p>
 
           <div className="hero__stats">
             {heroStats.map((s) => (

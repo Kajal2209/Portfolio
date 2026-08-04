@@ -10,7 +10,7 @@ export default function Writing() {
     <section className="writing" id="writing">
       <div className="head" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: "1rem" }}>
         <div>
-          <Reveal as="p" className="section-label">06 — Writing</Reveal>
+          <Reveal as="p" className="section-label">08 — Writing</Reveal>
           <Reveal as="h2" className="section-title" delay={0.05}>Notes on product craft.</Reveal>
         </div>
         <Reveal delay={0.1}>

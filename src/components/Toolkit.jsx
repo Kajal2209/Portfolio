@@ -1,12 +1,12 @@
 import Reveal from "./Reveal";
 import Marquee from "./Marquee";
-import { skills, tools, certs } from "@/lib/data";
+import { skills, tools } from "@/lib/data";
 
 export default function Toolkit() {
   return (
     <section className="toolkit" id="toolkit">
       <div className="head">
-        <Reveal as="p" className="section-label">05 — Toolkit</Reveal>
+        <Reveal as="p" className="section-label">06 — Toolkit</Reveal>
         <Reveal as="h2" delay={0.05}>The craft behind the outcomes.</Reveal>
       </div>
 
@@ -19,16 +19,9 @@ export default function Toolkit() {
         ))}
       </div>
 
-      <div style={{ margin: "3rem 0" }}>
+      <div style={{ marginTop: "3rem" }}>
         <Marquee items={tools} duration={22} />
       </div>
-
-      <Reveal className="certs">
-        <p className="certs__label">Certifications &amp; Community</p>
-        <ul>
-          {certs.map((c) => <li key={c}>{c}</li>)}
-        </ul>
-      </Reveal>
     </section>
   );
 }
