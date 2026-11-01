@@ -31,7 +31,7 @@ export default function PostPage({ params }) {
   return (
     <main>
       <article className="article">
-        <Link href="/blog" className="article__back" data-cursor="Back">← All writing</Link>
+        <Link href="/blog" className="article__back">← All writing</Link>
 
         <Reveal>
           <div className="article__meta">
@@ -49,7 +49,7 @@ export default function PostPage({ params }) {
         <div className="article__foot">
           <span>— {profile.name}</span>
           {next && next.slug !== post.slug && (
-            <Link href={`/blog/${next.slug}`} className="link-underline" data-cursor="Next" style={{ color: "var(--pink-deep)" }}>
+            <Link href={`/blog/${next.slug}`} className="link-underline">
               Next: {next.title} →
             </Link>
           )}

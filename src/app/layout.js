@@ -1,51 +1,42 @@
-import { Fraunces, Archivo, Space_Mono } from "next/font/google";
+import { Familjen_Grotesk, Instrument_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
-import SmoothScroll from "@/components/SmoothScroll";
-import Cursor from "@/components/Cursor";
-import ScrollProgress from "@/components/ScrollProgress";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 
-const fraunces = Fraunces({
+const display = Familjen_Grotesk({
   subsets: ["latin"],
   display: "swap",
-  axes: ["opsz"],
   variable: "--font-display",
 });
-const archivo = Archivo({
+const body = Instrument_Sans({
   subsets: ["latin"],
   display: "swap",
-  weight: ["300", "400", "500", "600", "700"],
   variable: "--font-body",
 });
-const spaceMono = Space_Mono({
+const mono = IBM_Plex_Mono({
   subsets: ["latin"],
   display: "swap",
-  weight: ["400", "700"],
+  weight: ["400", "500"],
   variable: "--font-mono",
 });
 
 export const metadata = {
   metadataBase: new URL("https://kajalpaliwal.example"),
-  title: "Kajal Paliwal — Product Manager · AI Product",
+  title: "Kajal Paliwal — Product Manager, AI products",
   description:
-    "Kajal Paliwal — Product Manager building AI-powered B2B SaaS. Discovery to launch, data-informed, engineering-fluent. 32% activation lift · 40% drop-off eliminated · 60% less auth friction.",
-  keywords: ["Product Manager", "AI Product", "B2B SaaS", "Kajal Paliwal", "Portfolio"],
+    "Kajal Paliwal is a Product Manager building AI products in B2B SaaS. See the work, the evidence, and how she defines what good looks like.",
+  keywords: ["AI Product Manager", "Product Manager", "B2B SaaS", "Kajal Paliwal", "Portfolio"],
   openGraph: {
-    title: "Kajal Paliwal — Product Manager · AI Product",
-    description: "Product Manager building AI-powered B2B SaaS. Outcomes, not output.",
+    title: "Kajal Paliwal — Product Manager, AI products",
+    description: "AI product work, with the evidence linked.",
     type: "website",
   },
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${archivo.variable} ${spaceMono.variable}`}>
+    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <body>
-        <SmoothScroll />
-        <Cursor />
-        <ScrollProgress />
-        <div className="grain" aria-hidden="true" />
         <Nav />
         {children}
         <Footer />

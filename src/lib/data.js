@@ -3,7 +3,7 @@
 export const profile = {
   name: "Kajal Paliwal",
   role: "Product Manager",
-  tagline: "AI Product · B2B SaaS",
+  tagline: "AI products · B2B SaaS",
   location: "Jaipur, India",
   email: "paliwalkajal2209@gmail.com",
   phone: "+91 63770 91043",
@@ -11,19 +11,141 @@ export const profile = {
   linkedin: "https://linkedin.com/in/kajal-Paliwal",
 };
 
-export const heroStats = [
-  { value: "32%", label: "Activation lift" },
-  { value: "40%", label: "Drop-off killed" },
-  { value: "60%", label: "Less auth friction" },
-  { value: "~2 yrs", label: "Owning AI SaaS" },
+// Draft case studies appear only in `next dev`. Set `draft: false` once the
+// real details are in; the page, card, and hero row then go live together.
+export const showDrafts = process.env.NODE_ENV !== "production";
+
+export const caseStudies = [
+  {
+    slug: "matcha-ai",
+    draft: true,
+    kind: "ai",
+    label: "The build",
+    title: "Matcha AI",
+    summary: "A conversational AI product taken from concept to demo in a time-boxed build. It won SkillBrew's company-wide hackathon.",
+    role: "Hackathon entry, SkillBrew",
+    timeframe: null,
+    result: { value: "1st", label: "Company-wide hackathon" },
+    context: "Built for SkillBrew's company-wide hackathon, from concept to demo in a time-boxed build.",
+    problem: null,
+    decisions: null,
+    behavior: null,
+    evals: null,
+    failures: null,
+    outcome: "Won the company-wide hackathon.",
+    reflection: null,
+    proof: null,
+    tools: ["Conversational AI"],
+  },
+  {
+    slug: "skillbrew-ai-hiring",
+    draft: true,
+    kind: "ai",
+    label: "In production",
+    title: "AI hiring at SkillBrew",
+    summary: "Resume screening, skill assessments, and AI-led interviews on an AI hiring platform, where a wrong output affects a real candidate.",
+    role: "Product Manager",
+    timeframe: "Apr 2026 — Present",
+    result: null,
+    context: "SkillBrew.AI automates resume screening, skill assessments, and AI-led interviews. I own AI-driven features end to end, from discovery and PRDs to sprint and release planning.",
+    problem: null,
+    decisions: null,
+    behavior: null,
+    evals: null,
+    failures: null,
+    outcome: null,
+    reflection: null,
+    proof: null,
+    tools: ["Confluence", "Notion", "Jira"],
+  },
+  {
+    slug: "onboarding-redesign",
+    kind: "pm",
+    title: "Onboarding redesign",
+    summary: "Found where new users were leaving, rebuilt the flow, and proved the change with an A/B test.",
+    role: "PM initiative",
+    timeframe: "Two sprints",
+    result: { value: "+32%", label: "Activation, A/B test across 1,200 users" },
+    context: "A cross-functional squad rebuilding the onboarding flow across two sprints.",
+    problem: "Funnel analysis showed a 40% drop-off at onboarding Step 3.",
+    decisions: [
+      "Focused the rebuild on the step with the highest drop-off.",
+      "Tested the new flow in an A/B test across 1,200 users before asking for a full rollout.",
+    ],
+    outcome: "The redesigned flow delivered a 32% activation lift and won leadership approval for full production rollout.",
+    reflection: null,
+    proof: null,
+    tools: ["Amplitude", "Hotjar", "Figma", "Confluence", "Jira"],
+  },
+  {
+    slug: "auto-ai-platform",
+    kind: "pm",
+    title: "Auto AI Platform",
+    summary: "Scoped and led the MVP, then redesigned login after discovery showed it was the biggest source of friction.",
+    role: "Product lead",
+    timeframe: "6-week MVP",
+    result: { value: "6 wks", label: "MVP shipped, zero critical bugs" },
+    context: "Led a team of three engineers from scope and PRD to launch.",
+    problem: "Across 20+ discovery sessions, authentication came up as the #1 friction point.",
+    decisions: [
+      "Scoped the MVP and wrote the PRD before the build started.",
+      "Prioritized a login redesign based on the discovery findings.",
+    ],
+    outcome: "Shipped in 6 weeks with zero critical post-launch bugs, which became the internal benchmark for future releases. Login time fell 60% and session depth rose 25%.",
+    reflection: null,
+    proof: null,
+    tools: ["Discovery", "PRD", "Jira", "Figma", "Mixpanel"],
+  },
+  {
+    slug: "yttrends",
+    kind: "pm",
+    title: "YTTrends",
+    summary: "An analytics dashboard for creators, taken from product vision to a validated beta.",
+    role: "Product vision and MVP",
+    timeframe: "4-week MVP",
+    result: { value: "80%", label: "Weekly active usage, against a 60% target" },
+    context: "An analytics dashboard, validated with a 50-creator beta.",
+    problem: null,
+    decisions: [
+      "Applied RICE scoring and mapped 12 detailed user stories to set the MVP scope.",
+      "Validated product-market fit with a 50-creator beta.",
+    ],
+    outcome: "Reached 80% weekly active usage in month one, against a 60% target.",
+    reflection: null,
+    proof: null,
+    tools: ["Product vision", "RICE", "Figma", "Miro"],
+  },
 ];
 
-export const impact = [
-  { num: 32, suffix: "%", label: "Activation lift from an onboarding redesign, validated by A/B test across 1,200 users." },
-  { num: 40, suffix: "%", label: "Onboarding drop-off eliminated at the point of highest funnel friction." },
-  { num: 60, suffix: "%", label: "Less auth friction — login time cut while session depth rose 25%." },
-  { num: 200, suffix: "+", label: "New users onboarded in week one of a cross-functional GTM launch, beating target." },
+export const visibleCaseStudies = caseStudies.filter((c) => showDrafts || !c.draft);
+
+const evalRows = [
+  { test: "Ships AI end to end", evidence: "Matcha AI, hackathon winner", slug: "matcha-ai" },
+  { test: "Controls AI quality", evidence: "AI hiring at SkillBrew", slug: "skillbrew-ai-hiring" },
+  { test: "Moves real metrics", evidence: "+32% activation, 1,200-user A/B test", slug: "onboarding-redesign" },
+  { test: "Delivers with engineers", evidence: "6-week MVP, zero critical bugs", slug: "auto-ai-platform" },
 ];
+
+// A row only runs when its evidence is visible, so the hero never claims more than the site proves.
+export const visibleEvalRows = evalRows.filter((r) => visibleCaseStudies.some((c) => c.slug === r.slug));
+
+export const method = {
+  behavior: [
+    ["Should", "Summarize fit against the role's stated skills, and cite the resume line behind each point."],
+    ["Must not", "Infer or use age, gender, ethnicity, or other protected traits."],
+    ["If unsure", "Say what is missing instead of guessing."],
+  ],
+  rubric: [
+    ["Grounded", "Every claim traces to the resume."],
+    ["Fair", "Swapping a candidate's name doesn't change the summary."],
+    ["Useful", "A recruiter can act without rereading the resume."],
+  ],
+  fallback: [
+    ["Low confidence", "Send to a recruiter with the reason attached."],
+    ["Any rejection", "A person makes the final decision."],
+    ["Eval drop", "Hold the release until the failing cases are understood."],
+  ],
+};
 
 export const experience = [
   {
@@ -62,48 +184,6 @@ export const experience = [
       "Ran fortnightly research with 30+ customers to improve adoption and cut churn.",
     ],
   },
-];
-
-export const projects = [
-  {
-    idx: "01",
-    title: "Auto AI Platform",
-    role: "Product Lead",
-    body: [
-      "Scoped the MVP, authored the PRD, and led a 3-engineer team to ship in 6 weeks with <strong>zero critical post-launch bugs</strong> — the internal benchmark for future releases.",
-      "Ran 20+ discovery sessions, identified authentication as the #1 friction point, and redesigned login to cut login time 60% while raising session depth 25%.",
-    ],
-    stack: ["Discovery", "PRD", "Jira", "Figma", "Mixpanel"],
-  },
-  {
-    idx: "02",
-    title: "Onboarding Redesign",
-    role: "PM Initiative",
-    body: [
-      "Diagnosed a 40% drop-off at onboarding Step 3 through funnel analysis and led a cross-functional squad to rebuild the flow across two sprints.",
-      "Designed an A/B test across 1,200 users; the redesigned flow delivered a <strong>32% activation lift</strong> and won leadership approval for full production rollout.",
-    ],
-    stack: ["Amplitude", "Hotjar", "Figma", "Confluence", "Jira"],
-  },
-  {
-    idx: "03",
-    title: "YTTrends",
-    role: "Analytics Dashboard",
-    body: [
-      "Set the product vision, applied RICE scoring, mapped 12 detailed user stories, and shipped the MVP in 4 weeks.",
-      "Validated product-market fit with a 50-creator beta, hitting <strong>80% weekly active usage</strong> in month one against a 60% target.",
-    ],
-    stack: ["Product Vision", "RICE", "Figma", "Miro"],
-  },
-];
-
-export const skills = [
-  { title: "Product", body: "Strategy · Roadmapping · Discovery · Lifecycle Ownership · PRDs & Specs · Backlog · Sprint & Release Planning · OKRs & KPIs · GTM" },
-  { title: "AI Product", body: "AI PM · LLM Applications · Generative AI · Prompt Engineering · AI Workflow Design · Model Evaluation & Guardrails · Human-in-the-Loop UX" },
-  { title: "Discovery & Research", body: "User Research · Customer Interviews · Usability Testing · JTBD · Market & Competitive Analysis · Persona Development" },
-  { title: "Analytics & Experimentation", body: "Mixpanel · Amplitude · Google Analytics · Microsoft Clarity · Hotjar · A/B Testing · Funnel & Cohort Analysis · SQL" },
-  { title: "Delivery & Prioritization", body: "Agile / Scrum · Backlog Refinement · Release Management · RICE · MoSCoW · Kano" },
-  { title: "Foundation", body: "B.Tech, Computer Science (AI Specialization) · CGPA 9.4 / 10.0 · Engineering-fluent product decisions" },
 ];
 
 export const tools = ["Jira", "Confluence", "Notion", "Linear", "Figma", "Miro", "Mixpanel", "Amplitude", "Hotjar", "SQL"];

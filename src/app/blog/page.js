@@ -13,21 +13,17 @@ export default function BlogIndex() {
   return (
     <main>
       <section className="blog-hero">
-        <div className="container">
-          <Reveal as="p" className="section-label">The Journal</Reveal>
-          <Reveal as="h1" delay={0.05}>Notes on product craft, AI, and shipping outcomes.</Reveal>
-          <Reveal as="p" delay={0.1}>
-            Field notes from owning AI-powered B2B SaaS — discovery, prioritization,
-            experimentation, and the messy middle between strategy and a shipped release.
-          </Reveal>
+        <div className="wrap">
+          <h1 className="section-title">Writing</h1>
+          <p>Notes on discovery, prioritization, experimentation, and getting products shipped.</p>
         </div>
       </section>
 
-      <section style={{ paddingTop: 0 }}>
-        <ul className="blog-list">
-          {posts.map((post, i) => (
-            <Reveal as="li" key={post.slug} delay={i * 0.05}>
-              <Link href={`/blog/${post.slug}`} className="post-row" data-cursor="Read">
+      <section className="blog-body">
+        <ul className="blog-list wrap">
+          {posts.map((post) => (
+            <Reveal as="li" key={post.slug}>
+              <Link href={`/blog/${post.slug}`} className="post-row">
                 <span className="post-row__date">{formatDate(post.date)}</span>
                 <div>
                   <h2 className="post-row__title">{post.title}</h2>

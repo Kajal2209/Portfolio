@@ -5,8 +5,7 @@ export default function Footer() {
   return (
     <footer className="footer">
       <span>© {year} {profile.name}</span>
-      <span>Product Manager · AI Product · B2B SaaS</span>
-      <a href={profile.linkedin} target="_blank" rel="noopener" data-cursor>LinkedIn ↗</a>
+      <a href={profile.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
     </footer>
   );
 }

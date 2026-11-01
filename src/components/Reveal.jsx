@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -10,16 +10,17 @@ export default function Reveal({
   as = "div",
   className,
   delay = 0,
-  y = 28,
-  amount = 0.25,
-  duration = 0.75,
+  y = 12,
+  amount = 0.2,
+  duration = 0.5,
   ...rest
 }) {
+  const reduced = useReducedMotion();
   const MotionTag = motion[as] || motion.div;
   return (
     <MotionTag
       className={className}
-      initial={{ opacity: 0, y }}
+      initial={reduced ? false : { opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount }}
       transition={{ duration, ease: EASE, delay }}

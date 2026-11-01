@@ -1,25 +1,17 @@
 import Hero from "@/components/Hero";
-import Marquee from "@/components/Marquee";
-import About from "@/components/About";
-import Impact from "@/components/Impact";
+import Work from "@/components/Work";
+import Method from "@/components/Method";
 import Experience from "@/components/Experience";
-import Projects from "@/components/Projects";
-import Toolkit from "@/components/Toolkit";
 import Writing from "@/components/Writing";
 import Contact from "@/components/Contact";
-
-const HERO_MARQUEE = ["Product Strategy", "AI / LLM Products", "Discovery → Delivery", "Data-Informed"];
 
 export default function Home() {
   return (
     <main>
       <Hero />
-      <Marquee items={HERO_MARQUEE} star duration={30} />
-      <About />
-      <Impact />
+      <Work />
+      <Method />
       <Experience />
-      <Projects />
-      <Toolkit />
       <Writing />
       <Contact />
     </main>

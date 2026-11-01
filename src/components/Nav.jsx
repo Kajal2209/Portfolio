@@ -1,35 +1,21 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import Link from "next/link";
 
 const LINKS = [
   { href: "/#work", label: "Work" },
-  { href: "/#projects", label: "Projects" },
-  { href: "/#writing", label: "Writing" },
-  { href: "/blog", label: "Blog" },
+  { href: "/#method", label: "How I build" },
+  { href: "/#experience", label: "Experience" },
+  { href: "/blog", label: "Writing" },
 ];
 
 export default function Nav() {
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 80);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   return (
-    <header className={`nav ${scrolled ? "scrolled" : ""}`}>
-      <Link href="/" className="nav__mark" data-cursor="Home">KP</Link>
+    <header className="nav">
+      <Link href="/" className="nav__mark">Kajal Paliwal</Link>
       <nav className="nav__links" aria-label="Primary">
         {LINKS.map((l) => (
-          <Link key={l.href} href={l.href} className="link-underline hide-sm" data-cursor>
-            {l.label}
-          </Link>
+          <Link key={l.href} href={l.href} className="hide-sm">{l.label}</Link>
         ))}
-        <Link href="/#contact" className="nav__cta" data-cursor="Say hi">Contact</Link>
+        <Link href="/#contact" className="nav__cta">Contact</Link>
       </nav>
     </header>
   );
