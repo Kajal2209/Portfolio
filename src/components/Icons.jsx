@@ -36,10 +36,21 @@ export function Icon({ name, size = 20, className }) {
   );
 }
 
-// Dark brand colours (Notion, Miro, Confluence) would vanish on navy, so those fall back to the text colour.
+// Keep in sync with --bg in globals.css.
+const BG = "00105B";
+
+function luminance(hex) {
+  const [r, g, b] = [0, 2, 4].map((i) => {
+    const v = parseInt(hex.substr(i, 2), 16) / 255;
+    return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+// Brand colours under 3:1 against the background (Jira, Notion, Miro...) fall back to the text colour.
 function readable(hex) {
-  const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.substr(i, 2), 16));
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 70 ? `#${hex}` : "var(--mint)";
+  const [hi, lo] = [luminance(hex), luminance(BG)].sort((a, b) => b - a);
+  return (hi + 0.05) / (lo + 0.05) >= 3 ? `#${hex}` : "var(--text)";
 }
 
 export function BrandIcon({ icon, size = 30 }) {
