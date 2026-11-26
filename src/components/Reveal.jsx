@@ -20,10 +20,11 @@ export default function Reveal({
   return (
     <MotionTag
       className={className}
-      initial={reduced ? false : { opacity: 0, y }}
+      // `initial` must match the server render, so reduced motion only removes the movement.
+      initial={{ opacity: 0, y: reduced ? 0 : y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount }}
-      transition={{ duration, ease: EASE, delay }}
+      transition={reduced ? { duration: 0 } : { duration, ease: EASE, delay }}
       {...rest}
     >
       {children}

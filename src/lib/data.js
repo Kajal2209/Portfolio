@@ -9,6 +9,10 @@ export const profile = {
   phone: "+91 63770 91043",
   phoneHref: "+916377091043",
   linkedin: "https://linkedin.com/in/kajal-Paliwal",
+  // Add the file to /public and set e.g. "/kajal-paliwal-cv.pdf" to show the Download CV button.
+  resume: null,
+  // Add the file to /public and set e.g. "/kajal.jpg" to replace the hero placeholder.
+  photo: null,
 };
 
 // Draft case studies appear only in `next dev`. Set `draft: false` once the
@@ -119,34 +123,6 @@ export const caseStudies = [
 
 export const visibleCaseStudies = caseStudies.filter((c) => showDrafts || !c.draft);
 
-const evalRows = [
-  { test: "Ships AI end to end", evidence: "Matcha AI, hackathon winner", slug: "matcha-ai" },
-  { test: "Controls AI quality", evidence: "AI hiring at SkillBrew", slug: "skillbrew-ai-hiring" },
-  { test: "Moves real metrics", evidence: "+32% activation, 1,200-user A/B test", slug: "onboarding-redesign" },
-  { test: "Delivers with engineers", evidence: "6-week MVP, zero critical bugs", slug: "auto-ai-platform" },
-];
-
-// A row only runs when its evidence is visible, so the hero never claims more than the site proves.
-export const visibleEvalRows = evalRows.filter((r) => visibleCaseStudies.some((c) => c.slug === r.slug));
-
-export const method = {
-  behavior: [
-    ["Should", "Summarize fit against the role's stated skills, and cite the resume line behind each point."],
-    ["Must not", "Infer or use age, gender, ethnicity, or other protected traits."],
-    ["If unsure", "Say what is missing instead of guessing."],
-  ],
-  rubric: [
-    ["Grounded", "Every claim traces to the resume."],
-    ["Fair", "Swapping a candidate's name doesn't change the summary."],
-    ["Useful", "A recruiter can act without rereading the resume."],
-  ],
-  fallback: [
-    ["Low confidence", "Send to a recruiter with the reason attached."],
-    ["Any rejection", "A person makes the final decision."],
-    ["Eval drop", "Hold the release until the failing cases are understood."],
-  ],
-};
-
 export const experience = [
   {
     when: "Apr 2026 — Present",
@@ -186,7 +162,6 @@ export const experience = [
   },
 ];
 
-export const tools = ["Jira", "Confluence", "Notion", "Linear", "Figma", "Miro", "Mixpanel", "Amplitude", "Hotjar", "SQL"];
 
 export const certs = [
   "Product-Led Growth (PLG)",
@@ -197,3 +172,38 @@ export const certs = [
   "AWS User Group Jaipur — Core Member",
   "AWS Campus Days — Lead Organizer",
 ];
+
+// Hero tools row. `icon` is a simple-icons export name.
+export const tools = [
+  { name: "Jira", icon: "siJira" },
+  { name: "Confluence", icon: "siConfluence" },
+  { name: "Notion", icon: "siNotion" },
+  { name: "Linear", icon: "siLinear" },
+  { name: "Figma", icon: "siFigma" },
+  { name: "Miro", icon: "siMiro" },
+  { name: "Mixpanel", icon: "siMixpanel" },
+  { name: "Hotjar", icon: "siHotjar" },
+];
+
+export const aboutStats = [
+  { value: "3", label: "Years in product", icon: "calendar" },
+  { value: "10+", label: "PRDs authored", icon: "doc" },
+  { value: "30+", label: "Customers interviewed", icon: "chat" },
+  { value: "1st", label: "Company hackathon", icon: "trophy" },
+];
+
+// Self-rated levels. Adjust freely; they're shown as bars.
+export const skills = [
+  { name: "Product strategy", level: 90, icon: "compass" },
+  { name: "Discovery & research", level: 90, icon: "search" },
+  { name: "PRDs & specs", level: 95, icon: "doc" },
+  { name: "AI product & LLMs", level: 80, icon: "spark" },
+  { name: "Evals & guardrails", level: 75, icon: "shield" },
+  { name: "Prompt design", level: 80, icon: "chat" },
+  { name: "Analytics & A/B tests", level: 85, icon: "chart" },
+  { name: "Agile delivery", level: 90, icon: "loop" },
+  { name: "SQL", level: 70, icon: "db" },
+];
+
+// Set to { quote, name, title } once you have a real one. Hidden on the live site while null.
+export const testimonial = null;

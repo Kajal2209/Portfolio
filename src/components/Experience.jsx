@@ -1,22 +1,25 @@
 import Reveal from "./Reveal";
-import { certs, experience, tools } from "@/lib/data";
+import { certs, experience } from "@/lib/data";
 
 export default function Experience() {
   return (
-    <section id="experience">
+    <section className="band" id="experience">
       <div className="wrap">
-        <Reveal as="h2" className="section-title">Experience</Reveal>
+        <header className="section-head">
+          <p className="eyebrow">Experience</p>
+          <h2 className="title">Where I&apos;ve owned the product</h2>
+        </header>
         <ol className="timeline">
           {experience.map((job) => (
             <Reveal as="li" className="job" key={job.org}>
               <div className="job__meta">
-                <span>{job.when}</span>
-                <span>{job.tag}</span>
+                <span className="job__when">{job.when}</span>
+                <span className="chip">{job.tag}</span>
               </div>
-              <div>
-                <h3 className="job__role">{job.role} <span>· {job.org}</span></h3>
-                <p className="job__desc">{job.desc}</p>
-                <ul className="job__points">
+              <div className="job__card">
+                <h3>{job.role} <span>· {job.org}</span></h3>
+                <p>{job.desc}</p>
+                <ul>
                   {job.points.map((p, j) => (
                     <li key={j} dangerouslySetInnerHTML={{ __html: p }} />
                   ))}
@@ -25,11 +28,10 @@ export default function Experience() {
             </Reveal>
           ))}
         </ol>
-        <dl className="facts">
-          <div><dt>Education</dt><dd>B.Tech, Computer Science (AI Specialization), CGPA 9.4 / 10.0</dd></div>
-          <div><dt>Tools</dt><dd>{tools.join(" · ")}</dd></div>
-          <div><dt>Certifications and community</dt><dd>{certs.join(" · ")}</dd></div>
-        </dl>
+        <div className="edu">
+          <p><b>B.Tech, Computer Science (AI Specialization)</b> · CGPA 9.4 / 10.0</p>
+          <ul>{certs.map((c) => <li key={c} className="chip">{c}</li>)}</ul>
+        </div>
       </div>
     </section>
   );

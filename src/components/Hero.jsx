@@ -1,45 +1,78 @@
+import Image from "next/image";
 import Link from "next/link";
-import { profile, visibleEvalRows } from "@/lib/data";
+import { profile, showDrafts, tools } from "@/lib/data";
+import { BrandIcon, Icon } from "./Icons";
 
-// The rows run with CSS only (see .eval in globals.css), so the final state is in the HTML.
 export default function Hero() {
-  const total = visibleEvalRows.length;
-
   return (
     <section className="hero" id="top">
-      <div className="wrap">
-        <p className="hero__who">
-          <span className="hero__avatar" role="img" aria-label={`Portrait of ${profile.name}`} />
-          <span><b>{profile.name}</b><br />{profile.role}, {profile.tagline}</span>
-        </p>
-
-        <h1 className="hero__title">I ship AI products, and I can show how I know they work.</h1>
-
-        <p className="hero__lede">
-          Product Manager at SkillBrew.AI, an AI hiring platform. Computer science
-          degree with an AI specialization. I started on the engineering side.
-        </p>
-
-        <div className="eval" style={{ "--rows": total }}>
-          <div className="eval__head">
-            <span>eval run · kajal-paliwal</span>
-            <span className="eval__score">{total}/{total} passed</span>
+      <div className="wrap hero__grid">
+        <div className="hero__text">
+          <p className="badge">Product Manager · AI products</p>
+          <h1 className="hero__title">
+            Hi, I&apos;m <span className="accent">Kajal</span>
+            <span className="hero__sub">I build AI products people trust.</span>
+          </h1>
+          <p className="hero__lede">
+            I turn ambiguous business goals into shipped AI products, from discovery and
+            PRDs to launch and iteration, with an engineering foundation and a focus on
+            measurable outcomes.
+          </p>
+          <div className="hero__ctas">
+            <Link href="/#projects" className="btn btn--primary">
+              View my work <Icon name="arrow" size={18} />
+            </Link>
+            {profile.resume ? (
+              <a href={profile.resume} className="btn btn--ghost" download>
+                Download CV <Icon name="download" size={18} />
+              </a>
+            ) : (
+              <a href={profile.linkedin} className="btn btn--ghost" target="_blank" rel="noopener">
+                LinkedIn <Icon name="arrow" size={18} />
+              </a>
+            )}
           </div>
-          <ol className="eval__rows">
-            {visibleEvalRows.map((row, i) => (
-              <li key={row.slug} style={{ "--i": i }}>
-                <Link href={`/work/${row.slug}`} className="eval__row">
-                  <span className="eval__status" aria-label="Passed">
-                    <span className="eval__running" aria-hidden="true">running</span>
-                    <span className="eval__pass" aria-hidden="true">PASS</span>
-                  </span>
-                  <span className="eval__test">{row.test}</span>
-                  <span className="eval__evidence">{row.evidence}</span>
-                  <span className="eval__arrow" aria-hidden="true">→</span>
-                </Link>
+
+          <p className="eyebrow hero__tools-label">Tools I work with</p>
+          <ul className="hero__tools">
+            {tools.map((t) => (
+              <li key={t.name} title={t.name}>
+                <BrandIcon icon={t.icon} />
+                <span className="sr-only">{t.name}</span>
               </li>
             ))}
-          </ol>
+          </ul>
+        </div>
+
+        <div className="hero__visual">
+          <span className="hero__circle" aria-hidden="true" />
+          <span className="hero__dots" aria-hidden="true" />
+          <svg className="hero__doodle" viewBox="0 0 60 90" aria-hidden="true">
+            <path d="M48 6C30 14 18 30 26 44c6 10 18 4 12-6-6-9-24 2-26 20-1 9 2 18 8 24M20 82l0-12M20 82l10-6" />
+          </svg>
+          <div className="hero__photo">
+            {profile.photo ? (
+              <Image src={profile.photo} alt={`Portrait of ${profile.name}`} width={640} height={800} priority />
+            ) : (
+              <div className="hero__placeholder" role="img" aria-label={`Portrait of ${profile.name}`}>
+                <span>KP</span>
+                {showDrafts && <small>Photo coming</small>}
+              </div>
+            )}
+          </div>
+          <figure className="code-card" aria-label="Product profile">
+            <figcaption><span>&lt;/&gt; product.json</span><i aria-hidden="true" /></figcaption>
+            <pre>
+              <code>
+                <span className="k">const</span> pm = {"{\n"}
+                {"  "}name: <span className="s">&quot;Kajal&quot;</span>,{"\n"}
+                {"  "}focus: [<span className="s">&quot;AI products&quot;</span>,{"\n"}
+                {"          "}<span className="s">&quot;B2B SaaS&quot;</span>],{"\n"}
+                {"  "}ships: <span className="s">&quot;discovery → launch&quot;</span>{"\n"}
+                {"}"};
+              </code>
+            </pre>
+          </figure>
         </div>
       </div>
     </section>

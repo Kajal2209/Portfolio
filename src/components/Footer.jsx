@@ -4,8 +4,10 @@ export default function Footer() {
   const year = new Date().getFullYear();
   return (
     <footer className="footer">
-      <span>© {year} {profile.name}</span>
-      <a href={profile.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
+      <div className="wrap footer__inner">
+        <span>© {year} {profile.name}. All rights reserved.</span>
+        <span>Product Manager · AI products · {profile.location}</span>
+      </div>
     </footer>
   );
 }

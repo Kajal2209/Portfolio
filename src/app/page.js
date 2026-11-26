@@ -1,18 +1,19 @@
 import Hero from "@/components/Hero";
-import Work from "@/components/Work";
-import Method from "@/components/Method";
+import About from "@/components/About";
+import Skills from "@/components/Skills";
 import Experience from "@/components/Experience";
-import Writing from "@/components/Writing";
+import Projects from "@/components/Projects";
 import Contact from "@/components/Contact";
+import { visibleCaseStudies } from "@/lib/data";
 
 export default function Home() {
   return (
     <main>
       <Hero />
-      <Work />
-      <Method />
+      <About />
+      <Skills />
       <Experience />
-      <Writing />
+      <Projects items={visibleCaseStudies} />
       <Contact />
     </main>
   );
