@@ -12,7 +12,7 @@ export const profile = {
   // Add the file to /public and set e.g. "/kajal-paliwal-cv.pdf" to show the Download CV button.
   resume: null,
   // Add the file to /public and set e.g. "/kajal.jpg" to replace the hero placeholder.
-  photo: null,
+  photo: "/kajal-headshot.png",
 };
 
 // Draft case studies appear only in `next dev`. Set `draft: false` once the

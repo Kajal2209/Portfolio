@@ -52,7 +52,7 @@ export default function Hero() {
           </svg>
           <div className="hero__photo">
             {profile.photo ? (
-              <Image src={profile.photo} alt={`Portrait of ${profile.name}`} width={640} height={800} priority />
+              <Image src={profile.photo} alt={`Portrait of ${profile.name}`} width={1254} height={1254} sizes="(max-width: 860px) 380px, 500px" priority />
             ) : (
               <div className="hero__placeholder" role="img" aria-label={`Portrait of ${profile.name}`}>
                 <span>KP</span>
