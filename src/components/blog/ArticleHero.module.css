@@ -47,6 +47,12 @@
   color: var(--rose);
 }
 
+.product {
+  margin-top: 1.1rem;
+  font-family: var(--mono); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--rose);
+}
+.product + .title { margin-top: 0.5rem; }
 .title {
   margin-top: 1rem;
   max-width: 22ch;

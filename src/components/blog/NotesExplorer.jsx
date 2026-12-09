@@ -12,8 +12,17 @@ const TONES = ["wine", "white", "garnet", "blush2", "ink"];
 /**
  * Topic chips + bento grid. The newest note in the current filter is the lead tile.
  * `posts` arrive sorted newest first with dateLabel already formatted on the server.
+ * Wording and links default to the blog; other collections pass their own.
+ * A tag carried by every entry would just repeat "All", so it gets no chip.
  */
-export default function NotesExplorer({ posts, tags }) {
+export default function NotesExplorer({
+  posts,
+  tags,
+  basePath = "/blog",
+  ctaLabel = "Read note",
+  singular = "note",
+  plural = "notes",
+}) {
   const [active, setActive] = useState(null);
   const calm = useCalm();
 
@@ -29,17 +38,18 @@ export default function NotesExplorer({ posts, tags }) {
     return map;
   }, [posts]);
 
+  const chips = posts.length > 1 ? tags.filter((t) => t.count < posts.length) : tags;
   const shown = active ? posts.filter((p) => p.tags.includes(active)) : posts;
   const status = active
-    ? `${shown.length} ${shown.length === 1 ? "note" : "notes"} on ${active}`
-    : `All ${posts.length} notes`;
+    ? `${shown.length} ${shown.length === 1 ? singular : plural} on ${active}`
+    : `All ${posts.length} ${plural}`;
 
   const t = calm ? { duration: 0 } : { duration: 0.5, ease: EASE };
 
   return (
     <div className={styles.explorer}>
       <div className={styles.bar}>
-        <div className={styles.chips} role="group" aria-label="Filter notes by topic">
+        <div className={styles.chips} role="group" aria-label={`Filter ${plural} by topic`}>
           <button
             type="button"
             className={styles.chip}
@@ -48,7 +58,7 @@ export default function NotesExplorer({ posts, tags }) {
           >
             All <span className={styles.count}>{posts.length}</span>
           </button>
-          {tags.map(({ tag, count }) => (
+          {chips.map(({ tag, count }) => (
             <button
               key={tag}
               type="button"
@@ -86,8 +96,10 @@ export default function NotesExplorer({ posts, tags }) {
                     variant={featured ? "featured" : "card"}
                     tone={featured ? "night" : toneOf.get(post.slug)}
                     index={numberOf.get(post.slug)}
-                    label={featured ? (active ? `Latest on ${active}` : "Latest note") : undefined}
+                    label={featured ? (active ? `Latest on ${active}` : `Latest ${singular}`) : undefined}
                     headingLevel={2}
+                    basePath={basePath}
+                    ctaLabel={ctaLabel}
                   />
                 </motion.li>
               );
@@ -99,7 +111,7 @@ export default function NotesExplorer({ posts, tags }) {
       {shown.length === 0 && (
         <p className={styles.empty}>
           Nothing under that topic yet.{" "}
-          <button type="button" className={styles.reset} onClick={() => setActive(null)}>Show all notes</button>
+          <button type="button" className={styles.reset} onClick={() => setActive(null)}>Show all {plural}</button>
         </p>
       )}
     </div>

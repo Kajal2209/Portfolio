@@ -2,8 +2,19 @@ import Link from "next/link";
 import Magnetic from "../kit/Magnetic";
 import styles from "./BlogOutro.module.css";
 
-/** Closing strip: from the notes to the work and to a conversation. */
-export default function BlogOutro({ heading = "The notes come from the work", headingLevel = 2 }) {
+const LINKS = [
+  { href: "/#work", label: "See the work", primary: true },
+  { href: "/#contact", label: "Get in touch" },
+];
+const TEXT = "See the AI product work behind these notes, with the evidence linked. Or tell me what you are building.";
+
+/** Closing strip: from the notes to the work and to a conversation. Copy and links are overridable. */
+export default function BlogOutro({
+  heading = "The notes come from the work",
+  text = TEXT,
+  links = LINKS,
+  headingLevel = 2,
+}) {
   const H = `h${headingLevel}`;
   return (
     <section className={styles.outro} aria-labelledby="blog-outro-title">
@@ -13,18 +24,14 @@ export default function BlogOutro({ heading = "The notes come from the work", he
           <H id="blog-outro-title" className={styles.title}>
             {heading}
           </H>
-          <p className={styles.text}>
-            See the AI product work behind these notes, with the evidence linked. Or tell me what you are
-            building.
-          </p>
+          <p className={styles.text}>{text}</p>
         </div>
         <div className={styles.ctas}>
-          <Magnetic>
-            <Link href="/#work" className="btn btn--primary">See the work</Link>
-          </Magnetic>
-          <Magnetic>
-            <Link href="/#contact" className="btn btn--ghost">Get in touch</Link>
-          </Magnetic>
+          {links.map((l) => (
+            <Magnetic key={l.href}>
+              <Link href={l.href} className={`btn ${l.primary ? "btn--primary" : "btn--ghost"}`}>{l.label}</Link>
+            </Magnetic>
+          ))}
         </div>
       </div>
     </section>

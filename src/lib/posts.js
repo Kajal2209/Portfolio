@@ -2,18 +2,23 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 
-const POSTS_DIR = path.join(process.cwd(), "content", "posts");
+const CONTENT_ROOT = path.join(process.cwd(), "content");
 
-export function getPostSlugs() {
-  if (!fs.existsSync(POSTS_DIR)) return [];
+// Two collections share this loader: content/posts (notes) and
+// content/case-studies (product teardowns). Same frontmatter, plus `product`.
+const dir = (collection) => path.join(CONTENT_ROOT, collection);
+
+function slugsIn(collection) {
+  const d = dir(collection);
+  if (!fs.existsSync(d)) return [];
   return fs
-    .readdirSync(POSTS_DIR)
+    .readdirSync(d)
     .filter((f) => f.endsWith(".md"))
     .map((f) => f.replace(/\.md$/, ""));
 }
 
-export function getPostBySlug(slug) {
-  const fullPath = path.join(POSTS_DIR, `${slug}.md`);
+function entryIn(collection, slug) {
+  const fullPath = path.join(dir(collection), `${slug}.md`);
   if (!fs.existsSync(fullPath)) return null;
   const raw = fs.readFileSync(fullPath, "utf8");
   const { data, content } = matter(raw);
@@ -25,6 +30,7 @@ export function getPostBySlug(slug) {
     date: data.date ?? "",
     excerpt: data.excerpt ?? "",
     tags: data.tags ?? [],
+    product: data.product ?? "",
     readTime,
     minutes: parseMinutes(readTime, words),
     wordCount: words,
@@ -32,12 +38,22 @@ export function getPostBySlug(slug) {
   };
 }
 
-export function getAllPosts() {
-  return getPostSlugs()
-    .map((slug) => getPostBySlug(slug))
+function allIn(collection) {
+  return slugsIn(collection)
+    .map((slug) => entryIn(collection, slug))
     .filter(Boolean)
     .sort((a, b) => (a.date < b.date ? 1 : -1));
 }
+
+/* ---------- notes ---------- */
+export const getPostSlugs = () => slugsIn("posts");
+export const getPostBySlug = (slug) => entryIn("posts", slug);
+export const getAllPosts = () => allIn("posts");
+
+/* ---------- case studies (teardowns) ---------- */
+export const getCaseStudySlugs = () => slugsIn("case-studies");
+export const getCaseStudyBySlug = (slug) => entryIn("case-studies", slug);
+export const getAllCaseStudies = () => allIn("case-studies");
 
 // Words in the markdown body, ignoring fenced code and markdown punctuation.
 export function countWords(text = "") {
@@ -122,8 +138,7 @@ export function getAllTags(posts = getAllPosts()) {
 }
 
 // Up to `limit` other posts, ranked by shared tags, then newest. Falls back to newest others.
-export function getRelatedPosts(slug, limit = 2) {
-  const all = getAllPosts();
+export function getRelatedPosts(slug, limit = 2, all = getAllPosts()) {
   const current = all.find((p) => p.slug === slug);
   const tags = new Set(current?.tags || []);
   return all

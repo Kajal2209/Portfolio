@@ -51,6 +51,10 @@
 
 /* ---------- copy ---------- */
 .body { display: flex; flex-direction: column; gap: 0.7rem; }
+.kicker {
+  font-family: var(--mono); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--tile-muted); /* tile-accent is too light for small text on blush-2 */
+}
 .title {
   font-family: var(--display); font-weight: 700;
   font-size: clamp(1.15rem, 0.95rem + 0.7vw, 1.45rem);

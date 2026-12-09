@@ -16,9 +16,20 @@ function Arrow() {
  * One note as a single link. Mouse position feeds --x / --y for a spotlight, and the
  * title gets an ink underline that draws in on hover or keyboard focus.
  * `variant="featured"` is the large lead tile; `headingLevel` keeps the outline right.
+ * `basePath` and `ctaLabel` let other collections (case studies) reuse it; `post.product`,
+ * when present, shows as a kicker above the title.
  * All strings (dateLabel included) are computed on the server.
  */
-export default function NoteCard({ post, tone = "white", variant = "card", index, headingLevel = 3, label }) {
+export default function NoteCard({
+  post,
+  tone = "white",
+  variant = "card",
+  index,
+  headingLevel = 3,
+  label,
+  basePath = "/blog",
+  ctaLabel = "Read note",
+}) {
   const H = `h${headingLevel}`;
   const featured = variant === "featured";
 
@@ -32,7 +43,7 @@ export default function NoteCard({ post, tone = "white", variant = "card", index
 
   return (
     <Link
-      href={`/blog/${post.slug}`}
+      href={`${basePath}/${post.slug}`}
       className={`${styles.card} ${tones[tone] || ""} ${featured ? styles.featured : ""}`}
       onPointerMove={onPointerMove}
     >
@@ -51,6 +62,7 @@ export default function NoteCard({ post, tone = "white", variant = "card", index
       </div>
 
       <div className={styles.body}>
+        {post.product && <p className={styles.kicker}>{post.product}</p>}
         <H className={styles.title}>
           <span className={styles.ink}>{post.title}</span>
         </H>
@@ -69,7 +81,7 @@ export default function NoteCard({ post, tone = "white", variant = "card", index
           {post.tags.map((t) => <li key={t}>{t}</li>)}
         </ul>
         <span className={styles.cta}>
-          Read note <Arrow />
+          {ctaLabel} <Arrow />
         </span>
       </div>
     </Link>

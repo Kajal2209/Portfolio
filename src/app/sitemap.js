@@ -1,5 +1,5 @@
 import { visibleCaseStudies } from "@/lib/data";
-import { getAllPosts } from "@/lib/posts";
+import { getAllPosts, getAllCaseStudies } from "@/lib/posts";
 import { siteUrl } from "@/lib/seo";
 
 export default function sitemap() {
@@ -14,6 +14,13 @@ export default function sitemap() {
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.7,
+    })),
+    { url: `${siteUrl}/case-studies`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    ...getAllCaseStudies().map((p) => ({
+      url: `${siteUrl}/case-studies/${p.slug}`,
+      lastModified: p.date ? new Date(p.date) : now,
+      changeFrequency: "yearly",
+      priority: 0.6,
     })),
     ...posts.map((p) => ({
       url: `${siteUrl}/blog/${p.slug}`,

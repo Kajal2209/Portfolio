@@ -12,6 +12,7 @@ const LINKS = [
   { id: "process", label: "Process" },
   { id: "experience", label: "Experience" },
   { id: "about", label: "About" },
+  { id: "teardowns", label: "Teardowns", href: "/case-studies" },
   { id: "blog", label: "Blog", href: "/blog" },
   { id: "contact", label: "Contact" },
 ];
@@ -170,7 +171,7 @@ export default function Nav() {
   // Close the sheet whenever the route changes.
   useEffect(() => { setOpen(false); }, [pathname]);
 
-  const current = isHome ? active : pathname.startsWith("/blog") ? "blog" : null;
+  const current = isHome ? active : pathname.startsWith("/blog") ? "blog" : pathname.startsWith("/case-studies") ? "teardowns" : null;
   const hrefFor = (l) => l.href || `/#${l.id}`;
 
   const headerCls = [s.header, scrolled && s.scrolled, hidden && !open && s.hidden].filter(Boolean).join(" ");
