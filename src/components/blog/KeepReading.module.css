@@ -1,0 +1,27 @@
+.section { padding: 0; margin-top: clamp(3rem, 7vh, 4.5rem); }
+
+.head {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.title {
+  font-family: var(--display); font-weight: 900; text-transform: uppercase;
+  font-size: clamp(1.8rem, 1.1rem + 2.6vw, 3.2rem);
+  line-height: 0.95; letter-spacing: -0.04em;
+  color: var(--night);
+}
+.outline { color: transparent; -webkit-text-stroke: 1.5px var(--wine); paint-order: stroke fill; }
+.all {
+  display: inline-flex; align-items: center; min-height: 44px;
+  font-weight: 700; color: var(--garnet);
+  text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px;
+}
+.all:hover { color: var(--wine); }
+.all:focus-visible { outline: 2px solid var(--garnet); outline-offset: 3px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 16px;
+}
+.grid > li { min-width: 0; --ring: var(--wine); }

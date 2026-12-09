@@ -1,0 +1,144 @@
+/* Shared bento tile: tone tokens, cursor spotlight, 3D tilt host.
+   Tone classes set the colours every demo and tile reads, so contrast rules live in one place:
+   blush/white grounds take night/wine/garnet text; dark grounds take blush (rose only on wine/night/ink). */
+
+.tile {
+  position: relative;
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--tile-bg);
+  color: var(--tile-fg);
+  border: 1px solid var(--tile-border, transparent);
+  transform-style: preserve-3d;
+  isolation: isolate;
+}
+
+/* soft spotlight that follows the pointer (--x / --y set from JS) */
+.spot {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle 300px at var(--x, 50%) var(--y, 30%),
+    var(--tile-spot),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.35s var(--ease);
+}
+.tile:hover .spot { opacity: 1; }
+
+/* hover lift shadow on its own layer so only opacity animates */
+.tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: 0 24px 60px -28px rgba(33, 6, 12, 0.55);
+  opacity: 0;
+  transition: opacity 0.35s var(--ease);
+  pointer-events: none;
+}
+.tile:hover::after { opacity: 1; }
+
+/* ---------- tones ---------- */
+.night {
+  --tile-bg: var(--night);
+  --tile-fg: var(--blush);
+  --tile-muted: var(--blush-2);
+  --tile-accent: var(--rose);
+  --tile-line: rgba(251, 230, 232, 0.16);
+  --tile-panel: rgba(251, 230, 232, 0.06);
+  --tile-chip: rgba(251, 230, 232, 0.09);
+  --tile-solid: var(--blush);
+  --tile-on-solid: var(--night);
+  --tile-spot: rgba(232, 147, 156, 0.2);
+  --tile-focus: var(--rose);
+}
+.ink {
+  --tile-bg: var(--ink);
+  --tile-fg: var(--blush);
+  --tile-muted: var(--blush-2);
+  --tile-accent: var(--rose);
+  --tile-line: rgba(251, 230, 232, 0.14);
+  --tile-panel: rgba(251, 230, 232, 0.05);
+  --tile-chip: rgba(251, 230, 232, 0.08);
+  --tile-solid: var(--blush);
+  --tile-on-solid: var(--ink);
+  --tile-spot: rgba(232, 147, 156, 0.16);
+  --tile-focus: var(--rose);
+  --tile-border: var(--line-wine);
+}
+.wine {
+  --tile-bg: var(--wine);
+  --tile-fg: var(--blush);
+  --tile-muted: var(--blush-2);
+  --tile-accent: var(--rose);
+  --tile-line: rgba(251, 230, 232, 0.2);
+  --tile-panel: rgba(251, 230, 232, 0.08);
+  --tile-chip: rgba(251, 230, 232, 0.12);
+  --tile-solid: var(--blush);
+  --tile-on-solid: var(--wine);
+  --tile-spot: rgba(251, 230, 232, 0.14);
+  --tile-focus: var(--blush);
+}
+/* garnet: blush text only (5.2:1), never rose */
+.garnet {
+  --tile-bg: var(--garnet);
+  --tile-fg: var(--blush);
+  --tile-muted: var(--blush);
+  --tile-accent: var(--blush);
+  --tile-line: rgba(251, 230, 232, 0.28);
+  --tile-panel: rgba(51, 5, 17, 0.22);
+  --tile-chip: rgba(51, 5, 17, 0.26);
+  --tile-solid: var(--blush);
+  --tile-on-solid: var(--garnet);
+  --tile-spot: rgba(251, 230, 232, 0.18);
+  --tile-focus: var(--blush);
+}
+.white {
+  --tile-bg: #ffffff;
+  --tile-fg: var(--night);
+  --tile-muted: var(--wine);
+  --tile-accent: var(--garnet);
+  --tile-line: rgba(51, 5, 17, 0.12);
+  --tile-panel: var(--blush);
+  --tile-chip: var(--blush);
+  --tile-solid: var(--garnet);
+  --tile-on-solid: var(--blush);
+  --tile-spot: rgba(232, 147, 156, 0.26);
+  --tile-focus: var(--garnet);
+}
+.blush2 {
+  --tile-bg: var(--blush-2);
+  --tile-fg: var(--night);
+  --tile-muted: var(--wine);
+  --tile-accent: var(--garnet);
+  --tile-line: rgba(51, 5, 17, 0.14);
+  --tile-panel: rgba(255, 255, 255, 0.55);
+  --tile-chip: rgba(255, 255, 255, 0.6);
+  --tile-solid: var(--wine);
+  --tile-on-solid: var(--blush);
+  --tile-spot: rgba(255, 255, 255, 0.55);
+  --tile-focus: var(--wine);
+}
+.blush {
+  --tile-bg: var(--blush);
+  --tile-fg: var(--night);
+  --tile-muted: var(--wine);
+  --tile-accent: var(--garnet);
+  --tile-line: rgba(51, 5, 17, 0.14);
+  --tile-panel: rgba(255, 255, 255, 0.7);
+  --tile-chip: rgba(255, 255, 255, 0.75);
+  --tile-solid: var(--garnet);
+  --tile-on-solid: var(--blush);
+  --tile-spot: rgba(255, 255, 255, 0.75);
+  --tile-focus: var(--wine);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spot, .tile::after { transition: none; }
+}

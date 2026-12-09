@@ -1,0 +1,35 @@
+/* Night scene motion. Class names inside the SVG are global (ns-*) and scoped under .scene. */
+.scene { display: block; width: 100%; height: auto; overflow: visible; }
+
+.scene :global(.ns-ln) { stroke-dasharray: 1 1.01; stroke-dashoffset: 1.005; fill-opacity: 0; }
+.on :global(.ns-ln) { animation: ns-draw 3.2s cubic-bezier(.45,0,.2,1) forwards, ns-fill 2.6s ease forwards; }
+@keyframes ns-draw { to { stroke-dashoffset: 0; } }
+@keyframes ns-fill { to { fill-opacity: 1; } }
+
+.scene :global(.ns-tw) { animation: ns-tw 3.6s ease-in-out infinite alternate; }
+@keyframes ns-tw { from { opacity: .15; } to { opacity: 1; } }
+.scene :global(.ns-sp) { animation: ns-sp 4s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+@keyframes ns-sp { from { transform: scale(.6); opacity: .5; } to { transform: scale(1.1); opacity: 1; } }
+.scene :global(.ns-tree) { animation: ns-tree 8s ease-in-out infinite alternate; transform-box: view-box; transform-origin: 72px 600px; }
+@keyframes ns-tree { from { transform: rotate(-.6deg); } to { transform: rotate(.7deg); } }
+.scene :global(.ns-sway), .scene :global(.ns-flower) { animation: ns-sway 7s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+.scene :global(.ns-flower) { animation-duration: 5s; }
+@keyframes ns-sway { from { transform: rotate(-1.2deg); } to { transform: rotate(1.2deg); } }
+.scene :global(.ns-hair) { animation: ns-hair 4.5s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 0; }
+@keyframes ns-hair { from { transform: skewX(-1.5deg); } to { transform: skewX(1.8deg); } }
+.scene :global(.ns-cloudL) { animation: ns-drift 22s ease-in-out infinite alternate; }
+.scene :global(.ns-cloudR) { animation: ns-drift 26s ease-in-out infinite alternate-reverse; }
+@keyframes ns-drift { to { transform: translateX(28px); } }
+.scene :global(.ns-halo) { animation: ns-halo 6s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+@keyframes ns-halo { from { transform: scale(.95); opacity: .5; } to { transform: scale(1.05); opacity: 1; } }
+.scene :global(.ns-shoot) { opacity: 0; }
+.on :global(.ns-shoot) { animation: ns-shoot 10s ease-in 3.5s infinite; }
+@keyframes ns-shoot { 0% { opacity: 0; transform: translate(60px,-36px); } 3% { opacity: 1; } 9% { opacity: 1; transform: translate(-30px,18px); } 12%, 100% { opacity: 0; transform: translate(-40px,24px); } }
+.scene :global(.ns-fly) { animation: ns-fly 6s ease-in-out infinite alternate; }
+@keyframes ns-fly { 0% { transform: translate(0,0); opacity: .2; } 50% { opacity: 1; } 100% { transform: translate(14px,-18px); opacity: .3; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .scene :global(.ns-ln) { stroke-dashoffset: 0; fill-opacity: 1; }
+  .on :global(.ns-ln), .scene :global(*) { animation: none !important; }
+  .scene :global(.ns-shoot) { display: none; }
+}

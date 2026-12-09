@@ -1,0 +1,36 @@
+/* "Selected work": night ground, case-study bento. Tile styles live in bento/ProjectTile.module.css. */
+
+.section {
+  background: var(--night);
+  color: var(--blush);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-flow: row dense;
+  gap: 16px;
+}
+
+/* featured: 8 x 2, the other shipped tiles stack beside it */
+.featured { grid-column: span 8; grid-row: span 2; }
+.side { grid-column: span 4; }
+.single .side { grid-row: span 2; }
+
+/* in-progress tiles share the last row evenly */
+.pending1 { grid-column: span 12; }
+.pending2 { grid-column: span 6; }
+.pending3 { grid-column: span 4; }
+
+@media (max-width: 1024px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .featured { grid-column: span 2; grid-row: auto; }
+  .side, .single .side { grid-column: span 1; grid-row: auto; }
+  .pending1, .pending2, .pending3 { grid-column: span 1; }
+  .pending1 { grid-column: span 2; }
+}
+
+@media (max-width: 680px) {
+  .grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .featured, .side, .single .side, .pending1, .pending2, .pending3 { grid-column: auto; }
+}

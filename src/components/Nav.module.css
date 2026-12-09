@@ -1,0 +1,179 @@
+/* ============================================================
+   Rich header: 36px utility bar (scrolls away) + 72px main bar
+   (sticky, condenses to 56px). Total in-flow height = --header-h.
+   ============================================================ */
+
+.skip {
+  position: fixed; top: 0.75rem; left: 0.75rem; z-index: 200;
+  padding: 0.75rem 1.1rem; border-radius: 100px;
+  background: var(--blush); color: var(--wine); font-weight: 700; font-size: 0.92rem;
+  transform: translateY(-160%);
+  transition: transform 0.2s var(--ease);
+}
+.skip:focus-visible, .skip:focus { transform: none; outline: 2px solid var(--blush); outline-offset: 3px; }
+
+.header {
+  position: sticky;
+  top: -36px;               /* utility bar scrolls away, main bar stays */
+  z-index: 60;
+  height: var(--header-h);  /* fixed box: condensing never shifts the page */
+  pointer-events: none;     /* the empty strip under a condensed bar stays clickable */
+  transition: transform 0.4s var(--ease);
+}
+.header > * { pointer-events: auto; }
+.hidden { transform: translateY(-100%); }
+
+.header :focus-visible { outline: 2px solid var(--blush); outline-offset: 3px; border-radius: 8px; }
+
+/* ---------- utility bar ---------- */
+.util {
+  height: 36px;
+  background: var(--night);
+  color: var(--blush);
+  font-family: var(--sans); font-size: 13px; font-weight: 500; line-height: 1;
+}
+.utilInner {
+  height: 100%; max-width: var(--maxw); margin-inline: auto;
+  padding-inline: var(--gutter);
+  box-sizing: content-box;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+}
+.status { display: inline-flex; align-items: center; gap: 0.55rem; white-space: nowrap; }
+.dot {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--rose);
+  box-shadow: 0 0 0 3px rgba(232, 147, 156, 0.22);
+}
+.utilMid { color: var(--blush-2); white-space: nowrap; }
+.utilLinks { display: flex; align-items: center; gap: 0.25rem; }
+.utilLinks a {
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  min-height: 32px; min-width: 32px; padding: 0 0.6rem; justify-content: center;
+  border-radius: 6px;
+  transition: color 0.2s;
+}
+.utilLinks a:hover { color: var(--rose); }
+
+/* ---------- main bar ---------- */
+.bar {
+  height: 72px;
+  color: var(--blush);
+  border-bottom: 1px solid transparent;
+  transition: height 0.3s var(--ease), background-color 0.3s, border-color 0.3s;
+}
+.scrolled .bar {
+  height: 56px;
+  background: rgba(51, 5, 17, 0.86);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom-color: rgba(251, 230, 232, 0.12);
+}
+.barInner {
+  height: 100%; max-width: var(--maxw); margin-inline: auto;
+  padding-inline: var(--gutter);
+  box-sizing: content-box;
+  display: flex; align-items: center; gap: 1rem;
+}
+
+.brand {
+  display: inline-flex; align-items: center; gap: 0.7rem;
+  min-height: 44px; flex: none;
+  border-radius: 100px;
+}
+.mono {
+  display: grid; place-items: center;
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 1.5px solid var(--blush);
+  font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: -0.02em;
+  transition: background-color 0.25s, color 0.25s;
+}
+.brand:hover .mono { background: var(--blush); color: var(--wine); }
+.brandName {
+  font-family: var(--display); font-weight: 700; font-size: 14px;
+  letter-spacing: -0.01em; white-space: nowrap;
+}
+
+.links { margin-inline: auto; }
+.links ul { display: flex; align-items: center; }
+.link {
+  position: relative; display: inline-flex; align-items: center;
+  padding: 12px 14px; min-height: 44px;
+  font-size: 14px; font-weight: 500; white-space: nowrap;
+  color: var(--blush);
+}
+.link::after {
+  content: ""; position: absolute; left: 14px; right: 14px; bottom: 6px;
+  height: 2px; border-radius: 2px; background: var(--rose);
+  transform: scaleX(0); transform-origin: left center;
+  transition: transform 0.35s var(--ease);
+}
+.link:hover::after, .link[aria-current]::after { transform: scaleX(1); }
+
+.actions { display: flex; align-items: center; gap: 0.5rem; flex: none; }
+.motionBtn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  min-height: 44px; padding: 0 0.9rem; border-radius: 100px;
+  font-size: 13px; font-weight: 500; white-space: nowrap;
+  color: var(--blush);
+  border: 1px solid rgba(251, 230, 232, 0.22);
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.motionBtn:hover { border-color: var(--blush); }
+.motionBtn[aria-pressed="true"] { background: rgba(251, 230, 232, 0.1); border-color: var(--rose); }
+.cta { min-height: 44px; }
+
+.menuBtn {
+  display: none; place-items: center;
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1.5px solid rgba(251, 230, 232, 0.35);
+  color: var(--blush);
+  margin-left: auto; flex: none;
+}
+.menuBtn:hover { border-color: var(--blush); }
+
+/* ---------- mobile sheet ---------- */
+.sheet {
+  position: fixed; inset: 0; z-index: 100;
+  display: flex; flex-direction: column;
+  background: var(--ink); color: var(--blush);
+  overflow-y: auto; overscroll-behavior: contain;
+}
+.sheet :focus-visible { outline: 2px solid var(--blush); outline-offset: 3px; border-radius: 8px; }
+.sheetTop {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 72px; flex: none; padding-inline: var(--gutter);
+}
+.sheetTop .menuBtn { display: grid; margin-left: 0; }
+.sheetNav { padding: clamp(1.5rem, 5vh, 3rem) var(--gutter) 1.5rem; }
+.sheetNav ul { display: grid; gap: 0.25rem; }
+.sheetLink {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  min-height: 44px; padding: 0.2rem 0;
+  font-family: var(--display); font-weight: 900; text-transform: uppercase;
+  font-size: clamp(2rem, 9vw, 3.25rem); line-height: 1.05; letter-spacing: -0.03em;
+}
+.sheetLink[aria-current] { color: var(--rose); }
+.sheetLink:hover { color: var(--rose); }
+.sheetFoot {
+  margin-top: auto; padding: 1.5rem var(--gutter) 2rem;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem;
+  border-top: 1px solid rgba(251, 230, 232, 0.12);
+}
+.motionBtnSheet { min-height: 48px; }
+.sheetContact { display: flex; gap: 0.25rem; width: 100%; font-size: 15px; font-weight: 500; }
+.sheetContact a { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 44px; padding: 0 0.5rem 0 0; }
+.sheetContact a:hover { color: var(--rose); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1100px) {
+  .link { padding-inline: 10px; }
+  .link::after { left: 10px; right: 10px; }
+}
+@media (max-width: 899.98px) {
+  .utilMid, .utilLinks { display: none; }
+  .links, .actions { display: none; }
+  .menuBtn { display: grid; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header, .bar, .link::after, .skip { transition: none; }
+}

@@ -1,0 +1,9 @@
+/* Notes section on /blog: blush ground like the homepage "What I do" band. */
+.notes {
+  background: var(--blush);
+  color: var(--night);
+  padding: clamp(3.5rem, 9vh, 6rem) var(--gutter) clamp(4rem, 10vh, 6.5rem);
+  --accent: var(--garnet);
+  --muted: var(--wine);
+}
+.notes :focus-visible { outline-color: var(--garnet); }

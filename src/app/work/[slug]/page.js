@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { showDrafts, visibleCaseStudies } from "@/lib/data";
+import JsonLd from "@/components/JsonLd";
+import { pageMetadata, siteUrl, breadcrumbJsonLd } from "@/lib/seo";
 
 const SECTIONS = [
   { key: "context", title: "Context" },
@@ -23,7 +25,7 @@ export function generateStaticParams() {
 export function generateMetadata({ params }) {
   const study = find(params.slug);
   if (!study) return {};
-  return { title: `${study.title} — Kajal Paliwal`, description: study.summary };
+  return pageMetadata({ title: `${study.title}, case study`, description: study.summary, path: `/work/${study.slug}`, type: "article" });
 }
 
 function Body({ value }) {
@@ -54,6 +56,19 @@ export default function CaseStudyPage({ params }) {
 
   return (
     <main>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "CreativeWork",
+          name: study.title,
+          headline: `${study.title}, case study`,
+          description: study.summary,
+          url: `${siteUrl}/work/${study.slug}`,
+          author: { "@id": `${siteUrl}/#person`, "@type": "Person", name: "Kajal Paliwal" },
+          keywords: study.tools?.join(", "),
+        }}
+      />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Work", path: "/#work" }, { name: study.title, path: `/work/${study.slug}` }])} />
       <article className="case">
         <Link href="/#work" className="case__back">← All work</Link>
         {study.draft && <p className="draft-banner">Draft: visible only in development, hidden on the live site.</p>}

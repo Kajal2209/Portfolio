@@ -1,0 +1,42 @@
+/* /blog/[slug] layout: night hero, then a blush reading band with a sticky TOC rail. */
+
+.article { display: block; }
+
+.band {
+  background: var(--blush);
+  color: var(--night);
+  padding: clamp(2.5rem, 7vh, 4.5rem) var(--gutter) clamp(2.5rem, 6vh, 4rem);
+}
+.band :focus-visible { outline-color: var(--garnet); }
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 47rem) minmax(13rem, 17rem);
+  grid-template-areas: "body toc";
+  justify-content: space-between;
+  gap: 2.5rem clamp(2.5rem, 6vw, 5rem);
+}
+.body { grid-area: body; min-width: 0; }
+.toc { grid-area: toc; min-width: 0; }
+
+.end { margin-top: clamp(3rem, 7vh, 4.5rem); display: flex; flex-direction: column; gap: 1.75rem; }
+.endMark {
+  display: flex; align-items: center; gap: 1rem;
+  font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--wine);
+}
+.endMark span { flex: 1; height: 1px; background: rgba(51, 5, 17, 0.18); }
+
+.more {
+  background: var(--blush);
+  color: var(--night);
+  padding: 0 var(--gutter) clamp(4rem, 10vh, 6.5rem);
+}
+
+@media (max-width: 1023px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "toc" "body";
+    gap: 1.75rem;
+  }
+}

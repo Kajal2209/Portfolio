@@ -1,44 +1,69 @@
-import Link from "next/link";
-import Reveal from "@/components/Reveal";
-import { getAllPosts, formatDate } from "@/lib/posts";
+import { getAllPosts, getAllTags, formatDate } from "@/lib/posts";
+import { pageMetadata, siteUrl } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
+import BlogHeader from "@/components/blog/BlogHeader";
+import NotesExplorer from "@/components/blog/NotesExplorer";
+import BlogOutro from "@/components/blog/BlogOutro";
+import styles from "@/components/blog/BlogIndex.module.css";
 
-export const metadata = {
-  title: "Writing — Kajal Paliwal",
-  description: "Notes on product management, AI product craft, discovery, and delivery by Kajal Paliwal.",
-};
+export const metadata = pageMetadata({
+  title: "Writing",
+  description:
+    "Field notes by Kajal Paliwal, Product Manager for AI products: AI evals, voice AI, product discovery, experimentation, requirements and shipping, written from hands-on product work.",
+  path: "/blog",
+});
 
 export default function BlogIndex() {
   const posts = getAllPosts();
+  const tags = getAllTags(posts);
+
+  // Only serialisable, display-ready fields cross into the client explorer.
+  const cards = posts.map(({ slug, title, date, excerpt, tags: t, readTime, minutes }) => ({
+    slug,
+    title,
+    date,
+    dateLabel: formatDate(date),
+    excerpt,
+    tags: t,
+    readTime,
+    minutes,
+  }));
+
+  const stats = {
+    count: posts.length,
+    minutes: posts.reduce((sum, p) => sum + p.minutes, 0),
+    topics: tags.length,
+    latest: posts[0]?.date || "",
+    latestLabel: posts[0] ? formatDate(posts[0].date) : "",
+  };
 
   return (
-    <main>
-      <section className="blog-hero">
+    <main id="main">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Blog",
+          name: "Field notes by Kajal Paliwal",
+          url: `${siteUrl}/blog`,
+          author: { "@type": "Person", name: "Kajal Paliwal", url: siteUrl },
+          blogPost: posts.map((p) => ({
+            "@type": "BlogPosting",
+            headline: p.title,
+            url: `${siteUrl}/blog/${p.slug}`,
+            datePublished: p.date,
+          })),
+        }}
+      />
+
+      <BlogHeader stats={stats} />
+
+      <section className={styles.notes} aria-label="All notes">
         <div className="wrap">
-          <h1 className="section-title">Writing</h1>
-          <p>Notes on discovery, prioritization, experimentation, and getting products shipped.</p>
+          <NotesExplorer posts={cards} tags={tags} />
         </div>
       </section>
 
-      <section className="blog-body">
-        <ul className="blog-list wrap">
-          {posts.map((post) => (
-            <Reveal as="li" key={post.slug}>
-              <Link href={`/blog/${post.slug}`} className="post-row">
-                <span className="post-row__date">{formatDate(post.date)}</span>
-                <div>
-                  <h2 className="post-row__title">{post.title}</h2>
-                  <p className="post-row__excerpt">{post.excerpt}</p>
-                  <div className="post-row__tags">
-                    {post.tags.map((t) => <span key={t}>{t}</span>)}
-                    <span>{post.readTime}</span>
-                  </div>
-                </div>
-                <span className="post-row__arrow" aria-hidden="true">→</span>
-              </Link>
-            </Reveal>
-          ))}
-        </ul>
-      </section>
+      <BlogOutro />
     </main>
   );
 }

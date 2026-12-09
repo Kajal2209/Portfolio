@@ -1,0 +1,99 @@
+/* /blog header: night ground, blush type, rose accents. Header is sticky and in flow, so no offset is needed. */
+
+.header {
+  background: var(--night);
+  color: var(--blush);
+  padding: clamp(2.5rem, 7vh, 5rem) 0 clamp(1.75rem, 3vw, 2.5rem);
+  overflow: hidden;
+}
+.header :focus-visible { outline-color: var(--blush); }
+
+.grid {
+  padding-inline: var(--gutter);
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 2rem clamp(2rem, 5vw, 4.5rem);
+}
+
+.title {
+  margin-top: 1rem;
+  font-family: var(--display); font-weight: 900; text-transform: uppercase;
+  font-size: clamp(3.4rem, 1.4rem + 10vw, 11rem);
+  line-height: 0.88; letter-spacing: -0.05em;
+}
+.line { display: block; overflow: hidden; padding-bottom: 0.06em; }
+.word {
+  display: inline-block;
+  animation: rise 0.9s var(--ease) both;
+}
+.line + .line .word { animation-delay: 0.12s; }
+.outline { color: transparent; -webkit-text-stroke: 2px var(--blush); paint-order: stroke fill; }
+.dot { color: var(--rose); }
+
+@keyframes rise {
+  from { transform: translateY(105%); }
+  to { transform: translateY(0); }
+}
+
+.side { display: flex; flex-direction: column; gap: 1.5rem; padding-bottom: 0.6rem; }
+.intro { color: var(--blush-2); font-size: clamp(1rem, 0.95rem + 0.25vw, 1.12rem); line-height: 1.6; max-width: 46ch; }
+
+.stats {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid rgba(251, 230, 232, 0.16);
+  border-bottom: 1px solid rgba(251, 230, 232, 0.16);
+}
+.stats > div { padding: 1rem 0.9rem 1rem 0; display: flex; flex-direction: column-reverse; gap: 0.35rem; }
+.stats > div + div { padding-left: 0.9rem; border-left: 1px solid rgba(251, 230, 232, 0.16); }
+.stats dt { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blush-2); }
+.stats dd {
+  font-family: var(--display); font-weight: 900; font-size: clamp(1.8rem, 1.4rem + 1.4vw, 2.6rem);
+  line-height: 1; letter-spacing: -0.04em; color: var(--rose);
+}
+.updated { font-family: var(--mono); font-size: 0.8rem; color: var(--blush-2); }
+
+/* ---------- topic marquee (decorative) ---------- */
+.marquee {
+  margin-top: clamp(2.5rem, 6vh, 4rem);
+  padding: 1rem 0;
+  background: var(--wine);
+  border-top: 1px solid var(--line-wine);
+  overflow: hidden;
+  transform: rotate(-1.2deg) scale(1.02);
+  transform-origin: center;
+}
+.track {
+  display: flex; width: max-content;
+  animation: slide 38s linear infinite;
+}
+.copy { display: flex; flex: none; }
+.item {
+  display: inline-flex; align-items: center;
+  font-family: var(--display); font-weight: 900; text-transform: uppercase;
+  font-size: clamp(1.1rem, 0.8rem + 1.2vw, 1.8rem); letter-spacing: -0.02em;
+  color: var(--blush); white-space: nowrap;
+}
+.star { width: 0.6em; height: 0.6em; margin-inline: 0.7em; fill: var(--rose); flex: none; }
+
+@keyframes slide {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+:global(html[data-motion="paused"]) .track { animation-play-state: paused; }
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 420px) {
+  .stats > div { padding-right: 0.5rem; }
+  .stats > div + div { padding-left: 0.6rem; }
+  .stats dt { font-size: 0.68rem; letter-spacing: 0.08em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word { animation: none; }
+  .track { animation: none; }
+}

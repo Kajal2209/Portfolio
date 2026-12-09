@@ -18,6 +18,11 @@ const PATHS = {
   mail: "M4 6h16v12H4zM4 7l8 6 8-6",
   phone: "M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2z",
   linkedin: "M4 9h4v11H4zM6 4a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h4v1.6c.6-1 1.8-1.8 3.5-1.8 3 0 3.5 2 3.5 4.6V20h-4v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V20h-4z",
+  map: "M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14",
+  rocket: "M14 4c3-1 5-1 6 0 1 1 1 3 0 6l-6 6-4-4zM10 12l-3 1-3 3 4 1M12 14l-1 3-3 3-1-4M15 8.5a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0",
+  plus: "M12 3v18M3 12h18",
+  star: "M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z",
+  grad: "M2 9l10-5 10 5-10 5zM6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6",
   quote: "M5 18c0-5 1.5-9 6-11l1 1.5c-2.5 1.4-3.5 3.3-3.5 5.5H11v4zm8 0c0-5 1.5-9 6-11l1 1.5c-2.5 1.4-3.5 3.3-3.5 5.5H19v4z",
 };
 
@@ -37,7 +42,7 @@ export function Icon({ name, size = 20, className }) {
 }
 
 // Keep in sync with --bg in globals.css.
-const BG = "00105B";
+const BG = "050A30";
 
 function luminance(hex) {
   const [r, g, b] = [0, 2, 4].map((i) => {

@@ -1,0 +1,149 @@
+/* Article prose on a blush ground: night body text, wine secondary, garnet accents. */
+
+.prose {
+  max-width: 68ch;
+  counter-reset: section;
+  color: var(--night);
+  font-size: clamp(1.03rem, 0.98rem + 0.2vw, 1.13rem);
+  line-height: 1.78;
+}
+.prose > * + * { margin-top: 1.25em; }
+
+/* lead paragraph */
+.prose > p:first-child {
+  font-size: 1.16em; line-height: 1.65; color: var(--wine);
+}
+
+/* ---------- headings ---------- */
+.heading { position: relative; scroll-margin-top: calc(56px + 1.5rem); }
+.prose h2 {
+  counter-increment: section;
+  margin-top: 2.6em;
+  padding-top: 1.3rem;
+  border-top: 1px solid rgba(51, 5, 17, 0.14);
+  font-family: var(--display); font-weight: 700;
+  font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.8rem);
+  line-height: 1.18; letter-spacing: -0.025em;
+  color: var(--night);
+  text-wrap: balance;
+}
+.prose h2::before {
+  content: "§ " counter(section, decimal-leading-zero);
+  display: block; margin-bottom: 0.7rem;
+  font-family: var(--mono); font-weight: 500; font-size: 0.78rem; letter-spacing: 0.08em;
+  color: var(--garnet);
+}
+.prose h3 {
+  margin-top: 2em;
+  font-family: var(--sans); font-weight: 700; font-size: 1.15em; line-height: 1.35;
+  color: var(--wine);
+}
+.prose h2 + *, .prose h3 + * { margin-top: 0.8em; }
+
+.anchor {
+  margin-left: 0.4em;
+  color: var(--garnet);
+  font-family: var(--mono); font-weight: 500; font-size: 0.8em;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.heading:hover .anchor { opacity: 1; }
+
+/* ---------- inline ---------- */
+.prose strong {
+  font-weight: 700; color: var(--night);
+  background: linear-gradient(transparent 62%, rgba(232, 147, 156, 0.45) 62%);
+  padding: 0 0.08em;
+}
+.prose em { font-style: italic; }
+.prose a {
+  color: var(--garnet); font-weight: 600;
+  text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px;
+}
+.prose a:hover { color: var(--wine); }
+.prose a:focus-visible { outline: 2px solid var(--garnet); outline-offset: 2px; border-radius: 4px; }
+.prose code {
+  font-family: var(--mono); font-size: 0.86em;
+  padding: 0.12em 0.4em; border-radius: 6px;
+  background: #fff; color: var(--wine);
+  border: 1px solid rgba(51, 5, 17, 0.1);
+}
+.prose pre {
+  overflow-x: auto;
+  padding: 1.1rem 1.25rem; border-radius: 16px;
+  background: var(--night); color: var(--blush);
+  font-size: 0.88em; line-height: 1.6;
+}
+.prose pre code { padding: 0; border: 0; background: none; color: inherit; font-size: inherit; }
+
+/* ---------- lists ---------- */
+.prose ul, .prose ol { padding-left: 0; display: grid; gap: 0.6em; }
+.prose ul > li { position: relative; padding-left: 1.5em; }
+.prose ul > li::before {
+  content: ""; position: absolute; left: 0.2em; top: 0.72em;
+  width: 0.5em; height: 0.5em; border-radius: 2px;
+  background: var(--garnet); transform: rotate(45deg);
+}
+.prose ol { counter-reset: item; }
+.prose ol > li { position: relative; padding-left: 2.4em; counter-increment: item; }
+.prose ol > li::before {
+  content: counter(item, decimal-leading-zero);
+  position: absolute; left: 0; top: 0.12em;
+  display: grid; place-items: center;
+  width: 1.85em; height: 1.85em; border-radius: 50%;
+  background: var(--wine); color: var(--blush);
+  font-family: var(--mono); font-size: 0.72em; font-weight: 600; line-height: 1;
+}
+.prose li > ul, .prose li > ol { margin-top: 0.6em; }
+.prose li > p + p { margin-top: 0.6em; }
+/* GFM task lists */
+.prose li:has(> input[type="checkbox"])::before { display: none; }
+.prose input[type="checkbox"] { margin-right: 0.5em; accent-color: var(--garnet); }
+
+/* ---------- blockquote: pull quote ---------- */
+.prose blockquote {
+  position: relative;
+  margin-block: 2em;
+  padding: 1.4rem 1.5rem 1.4rem 1.6rem;
+  border-left: 4px solid var(--garnet);
+  border-radius: 0 18px 18px 0;
+  background: rgba(255, 255, 255, 0.65);
+  color: var(--wine);
+  font-size: 1.08em; line-height: 1.6; font-weight: 500;
+}
+.prose blockquote::before {
+  content: "\201C";
+  position: absolute; top: -0.35em; right: 0.3em;
+  font-family: var(--display); font-weight: 900; font-size: 4.5em; line-height: 1;
+  color: rgba(184, 40, 63, 0.18);
+  pointer-events: none;
+}
+.prose blockquote p + p { margin-top: 0.7em; }
+.prose blockquote strong { background: none; color: var(--night); }
+
+/* ---------- tables (remark-gfm) ---------- */
+.tableWrap {
+  overflow-x: auto;
+  border-radius: 16px;
+  border: 1px solid rgba(51, 5, 17, 0.14);
+  background: #fff;
+}
+.tableWrap:focus-visible { outline: 2px solid var(--garnet); outline-offset: 3px; }
+.prose table { width: 100%; border-collapse: collapse; font-size: 0.9em; line-height: 1.5; }
+.prose th {
+  background: var(--wine); color: var(--blush);
+  font-weight: 700; text-align: left; white-space: nowrap;
+}
+.prose th, .prose td { padding: 0.7rem 0.95rem; vertical-align: top; }
+.prose tbody tr + tr td { border-top: 1px solid rgba(51, 5, 17, 0.1); }
+.prose tbody tr:nth-child(even) td { background: rgba(251, 230, 232, 0.5); }
+
+.prose hr {
+  border: 0; height: 1px; margin-block: 2.5em;
+  background: rgba(51, 5, 17, 0.16);
+}
+.prose img { border-radius: 16px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .anchor { transition: none; }
+}

@@ -1,0 +1,172 @@
+/* ============================================================
+   Kinetic type hero. Layering (one stacking context, .hero):
+   rows 1-2 (z1) < photo (z2) < row 3 (z3) < fade (z4) < content (z5)
+   ============================================================ */
+
+.hero {
+  --ph: min(84vh, 760px);                 /* photo height */
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: max(100vh, 720px);
+  min-height: max(100svh, 720px);
+  margin-top: calc(-1 * var(--header-h));  /* sits under the transparent header */
+  padding: 0;
+  background: var(--wine);
+  color: var(--blush);
+}
+.hero :focus-visible { outline: 2px solid var(--blush); outline-offset: 3px; border-radius: 100px; }
+
+.stage { position: absolute; inset: 0; }
+
+/* ---------- marquee rows ---------- */
+.rows {
+  position: absolute; left: 0; right: 0;
+  /* Row 3's bottom sits 40% up the photo, so it crosses her chest; the face is 18-30% down. */
+  bottom: calc(var(--ph) * 0.4);
+  display: flex; flex-direction: column; gap: clamp(6px, 1vh, 12px);
+  pointer-events: none;
+  user-select: none;
+}
+.row {
+  position: relative;
+  font-family: var(--display); font-weight: 900; text-transform: uppercase;
+  letter-spacing: -0.03em; line-height: 1;
+  white-space: nowrap;
+  will-change: transform, opacity;
+}
+.r1 { z-index: 1; font-size: clamp(56px, 6.7vw, 96px); color: var(--blush); }
+.r2 {
+  z-index: 1; font-size: clamp(56px, 6.7vw, 96px);
+  color: var(--wine);
+  -webkit-text-stroke: 2px var(--blush);
+  paint-order: stroke fill;
+}
+.r3 {
+  z-index: 3; font-size: clamp(72px, 9.2vw, 132px);
+  color: var(--blush);
+  text-shadow: 0 2px 24px rgba(33, 6, 12, 0.55);
+}
+
+.skew { will-change: transform; }
+
+.track {
+  --dur: 50s;  /* replaced on mount with copy width / 70px per second */
+  display: flex; width: max-content;
+  animation-duration: var(--dur);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  /* negative delay: the first frame is already mid-loop, not flush left */
+  animation-delay: calc(var(--dur) * var(--phase, 0) * -1);
+  will-change: transform;
+}
+.toLeft { animation-name: marquee-left; }
+.toRight { animation-name: marquee-right; }
+
+:global(html[data-motion="paused"]) .track { animation-play-state: paused; }
+
+@keyframes marquee-left {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes marquee-right {
+  from { transform: translate3d(-50%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+.copy { display: flex; flex: none; }
+.item { display: inline-flex; align-items: center; flex: none; }
+.star {
+  flex: none;
+  width: 0.5em; height: 0.5em;
+  margin-inline: 0.4em;
+  fill: var(--rose);
+}
+.r2 .star { -webkit-text-stroke: 0; }
+
+/* ---------- photo ---------- */
+.photo {
+  position: absolute; z-index: 2; bottom: 0; left: 0; right: 0;
+  margin-inline: auto;
+  height: var(--ph);
+  width: calc(var(--ph) * 684 / 1120);
+  filter: drop-shadow(0 20px 40px rgba(33, 6, 12, 0.45));
+  pointer-events: none;
+}
+.img {
+  width: 100%; height: 100%; object-fit: contain; object-position: bottom center;
+  /* her arms are cropped at the image edges; feather them out */
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
+}
+
+.fade {
+  position: absolute; z-index: 4; left: 0; right: 0; bottom: 0;
+  height: 250px;
+  background: linear-gradient(to bottom, rgba(122, 16, 39, 0) 0%, var(--wine) 100%);
+  pointer-events: none;
+}
+
+/* ---------- bottom content ---------- */
+.content {
+  position: absolute; z-index: 5; left: 0; right: 0; bottom: 0;
+  max-width: var(--maxw); margin-inline: auto; box-sizing: content-box;
+  padding: 0 var(--gutter) clamp(28px, 5vh, 52px);
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end; gap: 1.5rem 2rem;
+}
+.intro { max-width: 25rem; text-shadow: 0 1px 16px rgba(33, 6, 12, 0.35); }
+.h1 {
+  font-family: var(--display); font-weight: 700;
+  font-size: clamp(28px, 2.4vw + 8px, 40px);
+  line-height: 1.05; letter-spacing: -0.03em;
+}
+.role {
+  display: block; margin-top: 0.6rem;
+  font-family: var(--sans); font-weight: 600; font-size: 17px;
+  line-height: 1.35; letter-spacing: 0; color: var(--blush-2);
+}
+.lede { margin-top: 0.6rem; font-size: 15px; line-height: 1.55; color: var(--blush); max-width: 34ch; }
+
+.side { display: flex; flex-direction: column; align-items: flex-end; gap: 0.9rem; }
+.now {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  font-size: 14px; font-weight: 500; color: var(--blush);
+}
+.dot {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--rose);
+  box-shadow: 0 0 0 3px rgba(232, 147, 156, 0.25);
+}
+.ctas { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.ctas :global(.btn) { min-height: 44px; }
+
+@media (max-width: 1100px) {
+  .intro { max-width: 21rem; }
+}
+
+/* ---------- small screens: stage on top, content stacked below ---------- */
+@media (max-width: 760px) {
+  .hero { --ph: 62vh; --ph: 62svh; display: flex; flex-direction: column; }
+  .stage {
+    position: relative; inset: auto; flex: none;
+    height: calc(var(--ph) + var(--header-h));
+  }
+  .r1, .r2 { font-size: clamp(36px, 10vw, 56px); }
+  .r2 { -webkit-text-stroke-width: 1.5px; }
+  .r3 { font-size: clamp(48px, 13.5vw, 72px); }
+  .fade { height: 160px; }
+
+  .content {
+    position: relative; inset: auto;
+    margin-top: -56px;
+    width: auto; box-sizing: border-box;
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: 2.5rem;
+  }
+  .intro { max-width: none; }
+  .side { align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track { animation: none; }
+}

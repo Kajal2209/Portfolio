@@ -1,0 +1,130 @@
+/* "What I do": blush ground, bento of six tiles, each with a live mini UI. */
+
+.section {
+  background: var(--blush);
+  color: var(--night);
+  /* SectionHead reads these: keep its eyebrow / intro / focus ring legible on blush */
+  --accent: var(--garnet);
+  --muted: var(--wine);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: minmax(96px, auto);
+  grid-template-areas:
+    "disc disc disc disc disc disc disc prd prd prd prd prd"
+    "disc disc disc disc disc disc disc prd prd prd prd prd"
+    "ai ai ai ai ai ai ai prd prd prd prd prd"
+    "ai ai ai ai ai ai ai road road road road road"
+    "ai ai ai ai ai ai ai road road road road road"
+    "ab ab ab ab ab ship ship ship ship ship ship ship"
+    "ab ab ab ab ab ship ship ship ship ship ship ship";
+  gap: 16px;
+}
+
+.disc { grid-area: disc; }
+.prd { grid-area: prd; }
+.ai { grid-area: ai; }
+.road { grid-area: road; }
+.ab { grid-area: ab; }
+.ship { grid-area: ship; }
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: clamp(18px, 2vw, 26px);
+}
+
+/* wide tiles: demo and copy side by side */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(18px, 2.4vw, 32px);
+}
+.split.big { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: stretch; }
+.split.big .copy { justify-content: flex-end; }
+
+.demo {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: var(--tile-chip);
+  border: 1px solid var(--tile-line);
+  color: var(--tile-accent);
+}
+
+.title {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.15rem, 0.9rem + 0.8vw, 1.375rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+.big .title { font-size: clamp(1.3rem, 0.9rem + 1.2vw, 1.75rem); }
+
+.desc {
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--tile-muted);
+  max-width: 46ch;
+}
+
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.tags li {
+  padding: 4px 11px;
+  border-radius: 100px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  background: var(--tile-chip);
+  border: 1px solid var(--tile-line);
+  color: var(--tile-fg);
+}
+
+/* ---------- tablet: two columns ---------- */
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "disc disc"
+      "prd ai"
+      "road ab"
+      "ship ship";
+  }
+  .ai.split, .prd, .road, .ab { display: flex; flex-direction: column; }
+}
+
+/* ---------- mobile: single column ---------- */
+@media (max-width: 680px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "disc" "prd" "ai" "road" "ab" "ship";
+    gap: 14px;
+  }
+  .split { display: flex; flex-direction: column; align-items: stretch; }
+}

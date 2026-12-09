@@ -1,0 +1,41 @@
+.slot { display: inline-block; }
+
+.visual {
+  display: inline-flex;
+  align-items: flex-start;
+  line-height: 1.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.char { display: inline-block; height: 1.04em; white-space: pre; }
+
+/* one-digit window onto a 20-cell reel (0-9 twice, so it can spin past and land) */
+.window {
+  display: inline-block;
+  height: 1.04em;
+  overflow: hidden;
+}
+.reel {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(0);
+}
+.reel > span { display: block; height: 1.04em; text-align: center; }
+
+[data-inview="true"] .reel {
+  animation: roll 1.5s cubic-bezier(0.18, 0.9, 0.2, 1) var(--delay, 0s) both;
+}
+[data-inview="true"] .reel.again {
+  animation: roll 0.75s cubic-bezier(0.3, 0.9, 0.25, 1) var(--again-delay, 0s) both;
+}
+
+@keyframes roll {
+  from { transform: translateY(0); }
+  to { transform: translateY(var(--to)); }
+}
+
+/* no roll at all: show the real value from the first paint */
+:global(html[data-motion="paused"]) .reel { animation: none !important; transform: translateY(var(--to)); }
+@media (prefers-reduced-motion: reduce) {
+  .reel { animation: none !important; transform: translateY(var(--to)); }
+}
