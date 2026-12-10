@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kajal-portfolio",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    // /blog serves /blog.html, /blog/ redirects to /blog
+    "html_handling": "auto-trailing-slash",
+    // Unknown paths get the exported 404.html with a 404 status
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "kajalpaliwal.in", "custom_domain": true },
+    { "pattern": "www.kajalpaliwal.in", "custom_domain": true }
+  ]
+}
