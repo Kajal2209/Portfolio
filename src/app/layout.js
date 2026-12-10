@@ -1,23 +1,26 @@
-import { Unbounded, Inter, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { siteUrl, defaultTitle, pageMetadata } from "@/lib/seo";
 import { profile } from "@/lib/data";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 
-const display = Unbounded({
-  subsets: ["latin"],
-  weight: ["400", "700", "900"],
+// Self-hosted variable fonts (latin subset), so the build never calls Google Fonts.
+const display = localFont({
+  src: "../fonts/unbounded-latin-wght-normal.woff2",
+  weight: "200 900",
   display: "swap",
   variable: "--font-display",
 });
-const sans = Inter({
-  subsets: ["latin"],
+const sans = localFont({
+  src: "../fonts/inter-latin-wght-normal.woff2",
+  weight: "100 900",
   display: "swap",
   variable: "--font-sans",
 });
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
+const mono = localFont({
+  src: "../fonts/jetbrains-mono-latin-wght-normal.woff2",
+  weight: "100 800",
   display: "swap",
   variable: "--font-mono",
 });
