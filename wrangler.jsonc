@@ -1,6 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "kajal-portfolio",
+  // Must match the Worker name in the Cloudflare dashboard (Git integration).
+  "name": "portfolio",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./out",
@@ -8,9 +9,7 @@
     "html_handling": "auto-trailing-slash",
     // Unknown paths get the exported 404.html with a 404 status
     "not_found_handling": "404-page"
-  },
-  "routes": [
-    { "pattern": "kajalpaliwal.in", "custom_domain": true },
-    { "pattern": "www.kajalpaliwal.in", "custom_domain": true }
-  ]
+  }
+  // Custom domain (kajalpaliwal.in) is attached in the dashboard once the
+  // domain's DNS is on Cloudflare: Worker → Settings → Domains & Routes.
 }
