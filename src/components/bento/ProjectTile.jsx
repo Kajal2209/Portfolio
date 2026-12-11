@@ -46,19 +46,25 @@ export default function ProjectTile({ item, index = 0, variant = "result", tone 
     },
   };
 
+  // The <li> is observed unclipped: Chrome measures a target's visibility after its own
+  // clip-path, so a fully clipped element never reaches the in-view threshold. The clip
+  // lives on the inner wrapper and the variant names propagate down to it.
   return (
     <motion.li
-      ref={cell}
       className={`${s.cell} ${className}`}
       initial="hidden"
       whileInView="shown"
       viewport={{ once: true, amount: 0.2 }}
-      variants={shell}
-      // The clip only exists for the reveal; drop it so tilt and focus rings are never cut off.
-      onAnimationComplete={(def) => {
-        if (def === "shown" && cell.current) cell.current.style.clipPath = "none";
-      }}
     >
+      <motion.div
+        ref={cell}
+        className={s.clip}
+        variants={shell}
+        // The clip only exists for the reveal; drop it so tilt and focus rings are never cut off.
+        onAnimationComplete={(def) => {
+          if (def === "shown" && cell.current) cell.current.style.clipPath = "none";
+        }}
+      >
       <BentoTile
         tone={tone}
         className={`${s.tile} ${s[variant]}`}
@@ -81,6 +87,16 @@ export default function ProjectTile({ item, index = 0, variant = "result", tone 
                 <SlotNumber value={item.result.value} rollKey={rollKey} delay={delay + 0.7} />
               </p>
               <p className={s.resultLabel}>{item.result.label}</p>
+              {variant === "featured" && lift === null && item.highlights?.length > 0 && (
+                <ul className={s.highlights} aria-label="More results">
+                  {item.highlights.map((h, n) => (
+                    <li key={h.label} className={s.highlight} style={{ "--d": `${0.9 + n * 0.12}s` }}>
+                      <span className={s.highlightValue}>{h.value}</span>
+                      <span className={s.highlightLabel}>{h.label}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
               {lift !== null && (
                 <div className={s.bars} aria-hidden="true">
                   <span className={s.barRow}>
@@ -135,7 +151,8 @@ export default function ProjectTile({ item, index = 0, variant = "result", tone 
           </div>
         </div>
       </BentoTile>
-      <motion.span className={s.curtain} variants={curtain} aria-hidden="true" />
+        <motion.span className={s.curtain} variants={curtain} aria-hidden="true" />
+      </motion.div>
     </motion.li>
   );
 }

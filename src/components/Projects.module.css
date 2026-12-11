@@ -28,9 +28,11 @@
   .side, .single .side { grid-column: span 1; grid-row: auto; }
   .pending1, .pending2, .pending3 { grid-column: span 1; }
   .pending1 { grid-column: span 2; }
+  /* an odd number of side tiles would leave the last one alone in a half-empty row */
+  .side:last-child:nth-child(even) { grid-column: span 2; }
 }
 
 @media (max-width: 680px) {
   .grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .featured, .side, .single .side, .pending1, .pending2, .pending3 { grid-column: auto; }
+  .featured, .side, .single .side, .side:last-child:nth-child(even), .pending1, .pending2, .pending3 { grid-column: auto; }
 }

@@ -32,6 +32,13 @@ export const caseStudies = [
     role: "Product Manager, SkillBrew.AI",
     timeframe: "2026",
     result: { value: "5,000+", label: "Candidates screened, first-round time halved" },
+    // Extra resume figures shown on the featured tile.
+    highlights: [
+      { value: "12+", label: "Languages in production" },
+      { value: "200+", label: "Eval cases per release" },
+      { value: "90%+", label: "Scoring accuracy to ship" },
+      { value: "50%", label: "Less first-round screening time" },
+    ],
     context: "SkillBrew.AI is an AI hiring platform for enterprise recruiting teams. BrewVoice runs the first-round screening call with candidates, in their language.",
     problem: null,
     decisions: ["Took the agent from PRD to production across 12+ languages."],
