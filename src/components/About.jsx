@@ -77,7 +77,7 @@ export default function About() {
             </p>
           </Reveal>
 
-          {/* (e) round headshot with rotating ring */}
+          {/* (e) cutout photo with rotating ring */}
           <Reveal className={`${s.tile} ${s.photo}`} delay={0.08}>
             <div className={s.stage}>
               <span className={s.disc} aria-hidden="true" />
@@ -90,11 +90,11 @@ export default function About() {
                 </text>
               </svg>
               <Image
-                src={profile.headshot}
+                src={profile.cutout}
                 alt="Kajal Paliwal"
-                width={360}
-                height={360}
-                sizes="(max-width: 600px) 60vw, 272px"
+                width={684}
+                height={1120}
+                sizes="(max-width: 600px) 60vw, (max-width: 1000px) 40vw, 240px"
                 className={s.cutout}
               />
             </div>

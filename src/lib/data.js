@@ -12,11 +12,9 @@ export const profile = {
   linkedin: "https://linkedin.com/in/kajal-paliwal",
   site: "https://kajalpaliwal.in",
   resume: "/kajal-paliwal-resume.pdf",
-  // Square head-and-shoulders crop (JPEG for structured data / sharing, WebP on the page).
-  photo: "/kajal-headshot.jpg",
-  headshot: "/kajal-headshot.webp",
-  // 4:5 portrait (360x450) used in the hero arch. Source: assets/photo-source/.
-  portrait: "/kajal-portrait.webp",
+  photo: "/kajal-headshot.png",
+  // Background-removed cutout (684x1120) used by the Kinetic hero.
+  cutout: "/kajal-saree.webp",
   employer: "SkillBrew.AI",
   // TODO(Kajal): add GitHub / X / other profile URLs here if you have them; they feed the
   // JSON-LD Person sameAs list in src/lib/seo.js (only LinkedIn is listed today).
