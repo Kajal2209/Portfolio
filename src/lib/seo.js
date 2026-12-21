@@ -3,15 +3,15 @@ import { profile } from "@/lib/data";
 
 export const siteUrl = profile.site;
 export const siteName = "Kajal Paliwal";
-export const defaultTitle = "Kajal Paliwal · Product Manager, AI products";
+export const defaultTitle = "Kajal Paliwal · AI-native Product Manager (LLM features, evals, agents)";
 export const defaultDescription =
-  "Kajal Paliwal is a Product Manager for AI products in Bangalore. At SkillBrew.AI she owned the AI evaluation roadmap and shipped BrewVoice, a multilingual voice screening agent used on 5,000+ candidates.";
+  "Kajal Paliwal is an AI-native Product Manager in Bangalore. She shipped BrewVoice, a voice AI screening agent used on 5,000+ candidates in 12+ languages, behind a 200+ case eval gate.";
 
 export function pageMetadata({ title, description, path = "/", type = "website", publishedTime, modifiedTime, tags, image } = {}) {
   const url = new URL(path, siteUrl).toString();
   const fullTitle = title ? `${title} · ${siteName}` : defaultTitle;
   const desc = description || defaultDescription;
-  const images = [{ url: image || "/opengraph-image.png", width: 1200, height: 630, alt: image ? fullTitle : "Kajal Paliwal, Product Manager for AI products" }];
+  const images = [{ url: image || "/opengraph-image.png", width: 1200, height: 630, alt: image ? fullTitle : "Kajal Paliwal, AI-native Product Manager" }];
   return {
     title: title ? { absolute: fullTitle } : { absolute: defaultTitle },
     description: desc,
@@ -47,7 +47,8 @@ export const personJsonLd = {
   name: profile.name,
   url: siteUrl,
   image: `${siteUrl}${profile.photo}`,
-  jobTitle: "Product Manager, AI Products",
+  jobTitle: "AI Product Manager",
+  description: defaultDescription,
   worksFor: { "@type": "Organization", name: profile.employer },
   alumniOf: { "@type": "CollegeOrUniversity", name: "Poornima Group of Institutions, Jaipur" },
   address: { "@type": "PostalAddress", addressLocality: "Bangalore", addressCountry: "IN" },
@@ -56,6 +57,8 @@ export const personJsonLd = {
   knowsAbout: [
     "AI product management",
     "LLM evaluation",
+    "AI agents",
+    "Tool calling",
     "Voice AI",
     "Prompt engineering",
     "Model Context Protocol",

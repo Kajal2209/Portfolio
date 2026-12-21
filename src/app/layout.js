@@ -22,6 +22,8 @@ const mono = localFont({
   src: "../fonts/jetbrains-mono-latin-wght-normal.woff2",
   weight: "100 800",
   display: "swap",
+  // Only used for small labels below the fold; don't compete with the hero's fonts and photo.
+  preload: false,
   variable: "--font-mono",
 });
 
@@ -34,7 +36,10 @@ export const metadata = {
   creator: profile.name,
   keywords: [
     "Kajal Paliwal",
+    "AI-native Product Manager",
     "AI Product Manager",
+    "LLM product manager",
+    "AI agents",
     "Product Manager Bangalore",
     "AI product management",
     "LLM evaluation",
