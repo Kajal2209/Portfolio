@@ -170,7 +170,7 @@ export default function Footer() {
                 <li>{profile.location} · IST</li>
                 <li className={s.open}>
                   <i aria-hidden="true" />
-                  Open to PM &amp; AI PM roles
+                  Open to AI PM roles
                 </li>
               </ul>
             </div>

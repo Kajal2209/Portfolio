@@ -16,12 +16,15 @@ export const profile = {
   // Background-removed cutout (684x1120) used by the Kinetic hero.
   cutout: "/kajal-saree.webp",
   employer: "SkillBrew.AI",
+  // TODO(Kajal): add GitHub / X / other profile URLs here if you have them; they feed the
+  // JSON-LD Person sameAs list in src/lib/seo.js (only LinkedIn is listed today).
 };
 
 // Draft case studies appear only in `next dev`. Set `draft: false` once the
 // real details are in; the page, card, and hero row then go live together.
 export const showDrafts = process.env.NODE_ENV !== "production";
 
+// AI work first: the home page "Selected work" grid follows this order.
 export const caseStudies = [
   {
     slug: "brewvoice",
@@ -40,6 +43,9 @@ export const caseStudies = [
       { value: "50%", label: "Less first-round screening time" },
     ],
     context: "SkillBrew.AI is an AI hiring platform for enterprise recruiting teams. BrewVoice runs the first-round screening call with candidates, in their language.",
+    // TODO(Kajal): BrewVoice is the lead AI case study but problem, behavior spec, failures and
+    // reflection are empty. Fill them from real notes (what broke in which languages, how the
+    // eval set was built, a failure you caught before launch). Don't publish estimates.
     problem: null,
     decisions: ["Took the agent from PRD to production across 12+ languages."],
     behavior: null,
@@ -49,6 +55,47 @@ export const caseStudies = [
     reflection: null,
     proof: null,
     tools: ["Voice AI", "LLM evals", "PRD", "Jira"],
+  },
+  {
+    slug: "matcha-ai",
+    kind: "ai",
+    label: "The build",
+    title: "Matcha AI",
+    summary: "An AI assistant prototype built on Azure OpenAI with MCP tool integrations. It won ZENITH, SkillBrew's hackathon.",
+    role: "Hackathon entry, SkillBrew",
+    timeframe: null,
+    result: { value: "1st", label: "ZENITH hackathon winner" },
+    context: "Built for ZENITH, SkillBrew's hackathon.",
+    problem: null,
+    decisions: ["Built on Azure OpenAI, with MCP tool integrations so the assistant can act, not just answer."],
+    behavior: null,
+    evals: null,
+    failures: null,
+    outcome: "Won ZENITH.",
+    reflection: null,
+    proof: null,
+    tools: ["Azure OpenAI", "MCP", "Tool calling"],
+  },
+  {
+    slug: "ai-interview-report",
+    draft: true,
+    kind: "ai",
+    label: "In production",
+    title: "AI interview report",
+    summary: "Replaced raw interview transcripts with a report recruiters can act on: a scoring rubric, a competency radar and cited evidence.",
+    role: "Product Manager, SkillBrew.AI",
+    timeframe: "2026",
+    result: null,
+    context: "Recruiters on SkillBrew.AI used to read raw AI interview transcripts.",
+    problem: null,
+    decisions: ["Structured the report around a scoring rubric, a competency radar and evidence cited from the interview."],
+    behavior: null,
+    evals: "Covered by the same release gate: a 200+ case eval set at 90%+ scoring accuracy.",
+    failures: null,
+    outcome: null,
+    reflection: null,
+    proof: null,
+    tools: ["LLM evals", "Rubric design", "PRD"],
   },
   {
     slug: "onboarding-redesign",
@@ -87,27 +134,6 @@ export const caseStudies = [
     tools: ["OAuth 2.0", "PRD", "Jira"],
   },
   {
-    slug: "ai-interview-report",
-    draft: true,
-    kind: "ai",
-    label: "In production",
-    title: "AI interview report",
-    summary: "Replaced raw interview transcripts with a report recruiters can act on: a scoring rubric, a competency radar and cited evidence.",
-    role: "Product Manager, SkillBrew.AI",
-    timeframe: "2026",
-    result: null,
-    context: "Recruiters on SkillBrew.AI used to read raw AI interview transcripts.",
-    problem: null,
-    decisions: ["Structured the report around a scoring rubric, a competency radar and evidence cited from the interview."],
-    behavior: null,
-    evals: "Covered by the same release gate: a 200+ case eval set at 90%+ scoring accuracy.",
-    failures: null,
-    outcome: null,
-    reflection: null,
-    proof: null,
-    tools: ["LLM evals", "Rubric design", "PRD"],
-  },
-  {
     slug: "oratora",
     kind: "pm",
     label: "Live",
@@ -123,26 +149,6 @@ export const caseStudies = [
     reflection: null,
     proof: [{ label: "Open oratora.live", href: "https://oratora.live" }],
     tools: ["Polls", "Quizzes", "Q&A", "AI summaries"],
-  },
-  {
-    slug: "matcha-ai",
-    kind: "ai",
-    label: "The build",
-    title: "Matcha AI",
-    summary: "An AI assistant prototype built on Azure OpenAI with MCP tool integrations. It won ZENITH, SkillBrew's hackathon.",
-    role: "Hackathon entry, SkillBrew",
-    timeframe: null,
-    result: { value: "1st", label: "ZENITH hackathon winner" },
-    context: "Built for ZENITH, SkillBrew's hackathon.",
-    problem: null,
-    decisions: ["Built on Azure OpenAI, with MCP tool integrations so the assistant can act, not just answer."],
-    behavior: null,
-    evals: null,
-    failures: null,
-    outcome: "Won ZENITH.",
-    reflection: null,
-    proof: null,
-    tools: ["Azure OpenAI", "MCP", "Tool calling"],
   },
   {
     slug: "yttrends",

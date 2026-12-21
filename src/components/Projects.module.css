@@ -37,3 +37,27 @@
   .grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .featured, .side, .single .side, .side:last-child:nth-child(even), .pending1, .pending2, .pending3 { grid-column: auto; }
 }
+
+/* "How I think about AI products": eval essay + AI teardowns, one link per card */
+.reading { margin-top: clamp(2.5rem, 6vw, 4rem); }
+.readingTitle {
+  font-family: var(--display); font-weight: 800; text-transform: uppercase;
+  font-size: clamp(1.1rem, 0.9rem + 0.8vw, 1.5rem); letter-spacing: -0.02em;
+  margin-bottom: 1.1rem;
+}
+.readingList { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; list-style: none; padding: 0; margin: 0; }
+.readingItem {
+  position: relative; display: flex; flex-direction: column; gap: 0.55rem;
+  padding: 1.4rem 1.4rem 1.5rem; border-radius: 22px;
+  background: var(--surface); border: 1px solid var(--line);
+  transition: border-color 0.2s, transform 0.2s var(--ease);
+}
+.readingItem:hover { border-color: var(--rose); transform: translateY(-2px); }
+.readingKind { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rose); }
+.readingLink { font-weight: 700; font-size: 1.05rem; line-height: 1.3; color: var(--blush); }
+.readingLink::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.readingLink:focus-visible { outline: none; }
+.readingLink:focus-visible::after { outline: 2px solid var(--rose); outline-offset: 3px; }
+.readingExcerpt { font-size: 0.92rem; line-height: 1.5; color: var(--blush-2); }
+@media (max-width: 900px) { .readingList { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .readingItem { transition: none; } .readingItem:hover { transform: none; } }

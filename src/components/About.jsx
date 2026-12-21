@@ -13,7 +13,7 @@ const BRANDS = { siJira, siConfluence, siFigma, siMixpanel, siN8n, siClaude, siR
 
 // Circle of r=84 around (100,100), starting at 12 o'clock; circumference = 2πr ≈ 527.8.
 const RING_PATH = "M100,16 a84,84 0 1,1 0,168 a84,84 0 1,1 0,-168";
-const RING_TEXT = "AI PRODUCT MANAGER · BANGALORE · EVALS · ";
+const RING_TEXT = "AI-NATIVE PM · EVALS · AGENTS · BANGALORE · ";
 const RING_LENGTH = 525;
 
 const STAT_TONES = [s.toneWine, s.toneBlush, s.toneGarnet, s.toneNight];
@@ -53,7 +53,7 @@ export default function About() {
   return (
     <section id="about" className={s.about}>
       <div className="wrap">
-        <SectionHead eyebrow="05 · About" title="The PM behind the PRDs">
+        <SectionHead eyebrow="05 · About" title="An AI-native PM, from code to evals">
           Product sense with an engineer&apos;s eye, aimed at AI features people can rely on.
         </SectionHead>
 
@@ -61,12 +61,19 @@ export default function About() {
           {/* (a) bio */}
           <Reveal className={`${s.tile} ${s.bio}`}>
             <p className={s.kicker}>Hi, I&apos;m Kajal</p>
-            <h3 className={s.bioTitle}>I start with the problem and end with the evidence.</h3>
+            <h3 className={s.bioTitle}>I build AI products, and I build with AI.</h3>
+            <p className={s.bioText}>
+              I&apos;m a Product Manager for LLM, voice AI and agent features. At SkillBrew.AI I owned
+              the AI evaluation roadmap: no AI feature shipped until it passed a 200+ case eval set at
+              90%+ scoring accuracy, and BrewVoice, our voice screening agent, went to production in
+              12+ languages.
+            </p>
             <p className={s.bioText}>
               I started as a frontend developer at AutoText AI and was promoted to PM after four
-              months. At SkillBrew.AI I owned the AI evaluation roadmap: no AI feature shipped until it
-              passed a 200+ case eval set at 90%+ scoring accuracy. B.Tech in Computer Science with an
-              AI specialization. I&apos;m based in {profile.location.split(",")[0]}.
+              months, so I can read the code and talk tool calling with engineers. Claude and n8n are
+              in my daily toolkit, and my Matcha AI prototype on Azure OpenAI and MCP won
+              SkillBrew&apos;s ZENITH hackathon. B.Tech in Computer Science with an AI specialization;
+              based in {profile.location.split(",")[0]}.
             </p>
           </Reveal>
 

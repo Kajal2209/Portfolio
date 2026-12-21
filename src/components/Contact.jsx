@@ -118,7 +118,7 @@ export default function Contact() {
             ))}
           </motion.h2>
           <p className={s.lede}>
-            I&apos;m open to Product Manager and AI PM roles. Tell me about the problem you&apos;re solving.
+            I&apos;m open to AI-native Product Manager roles: LLM features, evals and agents. Tell me about the problem you&apos;re solving.
           </p>
         </header>
 

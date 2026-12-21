@@ -24,9 +24,10 @@ const EASE = [0.16, 1, 0.3, 1];
 
 function Monogram({ onClick }) {
   return (
-    <Link href="/" className={s.brand} aria-label="Kajal Paliwal, home" onClick={onClick}>
+    <Link href="/" className={s.brand} onClick={onClick}>
       <span className={s.mono} aria-hidden="true">KP</span>
-      <span className={s.brandName} aria-hidden="true">Kajal Paliwal</span>
+      <span className={s.brandName}>Kajal Paliwal</span>
+      <span className="sr-only">, home</span>
     </Link>
   );
 }
@@ -185,7 +186,7 @@ export default function Nav() {
           <div className={s.utilInner}>
             <p className={s.status}>
               <i className={s.dot} aria-hidden="true" />
-              Open to PM &amp; AI PM roles
+              Open to AI PM roles
             </p>
             <p className={s.utilMid}>
               PM at {profile.employer} · {profile.location}

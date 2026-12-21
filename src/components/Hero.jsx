@@ -17,7 +17,7 @@ import {
 import { profile } from "@/lib/data";
 import s from "./Hero.module.css";
 
-const EASE = [0.16, 1, 0.3, 1];
+const bookHref = `mailto:${profile.email}?subject=${encodeURIComponent("Let's talk: AI PM role")}`;
 const SPEED = 70; // px per second at playbackRate 1
 const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
@@ -26,7 +26,7 @@ const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : use
 const ROWS = [
   { key: "r1", parts: ["5,000+ candidates screened", "12+ languages"], dir: "left", phase: 0.3 },
   { key: "r2", parts: ["90%+ eval accuracy", "+32% activation"], dir: "right", phase: 0.55 },
-  { key: "r3", parts: ["AI product manager", "AI hiring"], dir: "left", phase: 0.12 },
+  { key: "r3", parts: ["AI-native PM", "LLM evals", "Voice agents"], dir: "left", phase: 0.12 },
 ];
 
 function Star() {
@@ -130,12 +130,10 @@ export default function Hero() {
         <div className={s.stage}>
           <div className={s.rows} aria-hidden="true">
             {ROWS.map((row, i) => (
-              <motion.div
+              <div
                 key={row.key}
-                className={`${s.row} ${rowCls[row.key]}`}
-                initial={{ opacity: 0, x: row.dir === "left" ? 120 : -120 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.9, ease: EASE, delay: 0.1 + i * 0.12 }}
+                className={`${s.row} ${s.enterRow} ${rowCls[row.key]}`}
+                style={{ "--enter-x": row.dir === "left" ? "120px" : "-120px", "--enter-delay": `${0.1 + i * 0.12}s` }}
               >
                 <motion.div className={s.skew} style={{ skewX: row.dir === "left" ? skewL : skewR }}>
                   <div
@@ -147,16 +145,12 @@ export default function Hero() {
                     <Copy parts={row.parts} />
                   </div>
                 </motion.div>
-              </motion.div>
+              </div>
             ))}
           </div>
 
-          <motion.div
-            className={s.photo}
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease: EASE, delay: 0.25 }}
-          >
+          {/* Entrances are CSS keyframes so the photo and heading paint before hydration. */}
+          <div className={`${s.photo} ${s.enterRise}`}>
             <Image
               src={profile.cutout}
               alt="Kajal Paliwal"
@@ -166,42 +160,43 @@ export default function Hero() {
               sizes="(max-width: 760px) 62vh, 470px"
               className={s.img}
             />
-          </motion.div>
+          </div>
 
           <div className={s.fade} aria-hidden="true" />
         </div>
 
         <div className={s.content}>
-          <motion.div
-            className={s.intro}
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: EASE, delay: 0.5 }}
-          >
+          <div className={`${s.intro} ${s.enterUp}`} style={{ "--enter-delay": "0.3s" }}>
             <h1 id="hero-title" className={s.h1}>
               {profile.name}{" "}
-              <span className={s.role}>Product Manager for AI products</span>
+              <span className={s.role}>AI-native Product Manager</span>
             </h1>
             <p className={s.lede}>
-              From ambiguous business goals to shipped AI products: discovery, PRDs, launch and iteration.
+              I ship LLM and voice AI features that have to pass an eval set before they reach users.
+              At {profile.employer} I took BrewVoice, a voice screening agent, to production in 12+
+              languages and 5,000+ candidates.
             </p>
-          </motion.div>
+          </div>
 
-          <motion.div
-            className={s.side}
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: EASE, delay: 0.62 }}
-          >
+          <div className={`${s.side} ${s.enterUp}`} style={{ "--enter-delay": "0.42s" }}>
             <p className={s.now}>
               <i className={s.dot} aria-hidden="true" />
-              Now building AI hiring at {profile.employer}
+              Open to AI PM roles · {profile.location}
             </p>
             <div className={s.ctas}>
-              <Link href="/#work" className="btn btn--primary">View my work</Link>
-              <Link href="/#contact" className="btn btn--ghost">Get in touch</Link>
+              <Link href="/#work" className="btn btn--primary">See my AI work</Link>
+              <a href={profile.resume} className="btn btn--ghost" download>
+                Resume PDF <span aria-hidden="true">↓</span>
+              </a>
             </div>
-          </motion.div>
+            <p className={s.links}>
+              <a href={bookHref}>Book a chat</a>
+              <span aria-hidden="true">·</span>
+              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+                LinkedIn<span className="sr-only"> (opens in a new tab)</span> ↗
+              </a>
+            </p>
+          </div>
         </div>
       </section>
     </MotionConfig>
