@@ -29,7 +29,7 @@
   animation: rise 0.9s var(--ease) both;
 }
 .line + .line .word { animation-delay: 0.12s; }
-.outline { color: transparent; -webkit-text-stroke: 2px var(--blush); paint-order: stroke fill; }
+.outline { color: var(--night); -webkit-text-stroke: 4px var(--blush); paint-order: stroke fill; }
 .dot { color: var(--rose); }
 
 @keyframes rise {

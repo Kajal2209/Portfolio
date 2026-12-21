@@ -55,7 +55,7 @@ export default function CaseStudyPage({ params }) {
   ].filter(Boolean);
 
   return (
-    <main>
+    <main id="main">
       <JsonLd
         data={{
           "@context": "https://schema.org",

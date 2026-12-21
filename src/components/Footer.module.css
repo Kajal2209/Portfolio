@@ -44,8 +44,9 @@
 }
 .headline span { display: block; }
 .outline {
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--blush);
+  /* fill matches the band so the variable font's inner contours stay hidden (see .title--outline) */
+  color: var(--night);
+  -webkit-text-stroke: 3px var(--blush);
   paint-order: stroke fill;
   margin-top: 0.08em;
 }

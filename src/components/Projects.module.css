@@ -3,6 +3,7 @@
 .section {
   background: var(--night);
   color: var(--blush);
+  --outline-fill: var(--night);
 }
 
 .grid {
