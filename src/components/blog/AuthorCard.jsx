@@ -7,7 +7,7 @@ export default function AuthorCard() {
   return (
     <aside className={styles.card} aria-labelledby="author-name">
       <div className={styles.avatar} aria-hidden="true">
-        <Image src="/kajal-saree.webp" alt="" width={684} height={1120} sizes="200px" className={styles.img} />
+        <Image src="/kajal-headshot.webp" alt="" width={360} height={360} sizes="112px" className={styles.img} />
       </div>
       <div className={styles.copy}>
         <p className={styles.kicker}>Written by</p>

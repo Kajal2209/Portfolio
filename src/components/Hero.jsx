@@ -152,12 +152,12 @@ export default function Hero() {
           {/* Entrances are CSS keyframes so the photo and heading paint before hydration. */}
           <div className={`${s.photo} ${s.enterRise}`}>
             <Image
-              src={profile.cutout}
+              src={profile.portrait}
               alt="Kajal Paliwal"
-              width={684}
-              height={1120}
+              width={360}
+              height={450}
               priority
-              sizes="(max-width: 760px) 62vh, 470px"
+              sizes="(max-width: 760px) 78vw, 420px"
               className={s.img}
             />
           </div>

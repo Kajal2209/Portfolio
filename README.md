@@ -50,7 +50,8 @@ src/
     data.js              # ← edit your experience, projects, skills, contact here
     posts.js             # blog Markdown loader
 content/posts/*.md      # ← blog posts (edit / add Markdown files)
-public/kajal.png        # hero photo
+public/kajal-portrait.webp  # hero photo (4:5); kajal-headshot.* is the square crop
+assets/photo-source/   # original photo the crops come from
 ```
 
 ## Editing content
