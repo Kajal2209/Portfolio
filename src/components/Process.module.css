@@ -73,8 +73,10 @@
 }
 .outline, .solid { grid-area: 1 / 1; }
 .outline {
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgba(251, 230, 232, 0.55);
+  /* wine fill over a double-width stroke hides the variable font's inner contours */
+  color: var(--wine);
+  -webkit-text-stroke: 3px rgba(251, 230, 232, 0.55);
+  paint-order: stroke fill;
 }
 .solid {
   color: var(--rose);

@@ -320,6 +320,8 @@
   text-transform: uppercase;
   letter-spacing: 0.02em;
   color: var(--tile-accent);
+  /* the column header sits on a tinted panel; blush keeps it above 4.5:1 there */
+  color: color-mix(in srgb, var(--tile-accent) 45%, var(--blush));
   margin-bottom: 2px;
 }
 .card {

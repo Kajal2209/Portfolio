@@ -20,7 +20,12 @@ export function useMotionPaused() {
 // True when decorative JS motion should stay still: OS reduced-motion or the site toggle.
 // Always false on the server and on the first client render, so markup hydrates cleanly.
 export function useCalm() {
+  // framer's useReducedMotion reads the media query during the first client render, which
+  // differs from the server (always false) for reduced-motion users and breaks hydration.
+  // Only honour it after mount.
   const reduced = useReducedMotion();
   const paused = useMotionPaused();
-  return Boolean(reduced) || paused;
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  return mounted && (Boolean(reduced) || paused);
 }
