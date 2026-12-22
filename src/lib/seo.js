@@ -5,7 +5,7 @@ export const siteUrl = profile.site;
 export const siteName = "Kajal Paliwal";
 export const defaultTitle = "Kajal Paliwal · AI-native Product Manager (LLM features, evals, agents)";
 export const defaultDescription =
-  "Kajal Paliwal is an AI-native Product Manager in Bangalore. She shipped BrewVoice, a voice AI screening agent used on 5,000+ candidates in 12+ languages, behind a 200+ case eval gate.";
+  "Kajal Paliwal is an AI-native Product Manager in Bangalore with 3 years in AI products. She shipped BrewVoice, a voice AI screening agent used on 5,000+ candidates in 12+ languages, behind a 200+ case eval gate.";
 
 export function pageMetadata({ title, description, path = "/", type = "website", publishedTime, modifiedTime, tags, image } = {}) {
   const url = new URL(path, siteUrl).toString();

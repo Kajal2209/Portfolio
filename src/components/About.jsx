@@ -63,14 +63,15 @@ export default function About() {
             <p className={s.kicker}>Hi, I&apos;m Kajal</p>
             <h3 className={s.bioTitle}>I build AI products, and I build with AI.</h3>
             <p className={s.bioText}>
-              I&apos;m a Product Manager for LLM, voice AI and agent features. At SkillBrew.AI I owned
+              I&apos;m an AI Product Manager with 3 years turning LLMs, voice AI and agents into
+              products people trust. At SkillBrew.AI I owned
               the AI evaluation roadmap: no AI feature shipped until it passed a 200+ case eval set at
               90%+ scoring accuracy, and BrewVoice, our voice screening agent, went to production in
               12+ languages.
             </p>
             <p className={s.bioText}>
               I started as a frontend developer at AutoText AI and was promoted to PM after four
-              months, so I can read the code and talk tool calling with engineers. Claude and n8n are
+              months, so my specs come engineer-ready and I can talk tool calling with engineers. Claude and n8n are
               in my daily toolkit, and my Matcha AI prototype on Azure OpenAI and MCP won
               SkillBrew&apos;s ZENITH hackathon. B.Tech in Computer Science with an AI specialization;
               based in {profile.location.split(",")[0]}.
