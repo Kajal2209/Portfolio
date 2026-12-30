@@ -18,6 +18,12 @@
 .side { grid-column: span 4; }
 .single .side { grid-row: span 2; }
 
+/* when the last row would be left with one or two tiles, the final tiles go two to a row */
+@media (min-width: 1025px) {
+  .grid:has(> .side:nth-child(3n + 7):last-child) > .side:nth-last-child(-n + 4),
+  .grid:has(> .side:nth-child(3n + 5):last-child) > .side:nth-last-child(-n + 2) { grid-column: span 6; }
+}
+
 /* in-progress tiles share the last row evenly */
 .pending1 { grid-column: span 12; }
 .pending2 { grid-column: span 6; }
